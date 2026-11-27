@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>购物车 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .media-photo { background:var(--card); border:1.3px solid var(--ink-2); border-radius:4px 6px 4px 5px/5px 4px 6px 4px; position:relative; overflow:hidden; }
+  .media-photo::before, .media-photo::after { content:""; position:absolute; left:0; right:0; top:50%; height:1.2px; background:var(--ink-3); transform-origin:center; }
+  .media-photo::before { transform:rotate(26deg); }
+  .media-photo::after { transform:rotate(-26deg); }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  /* 数量步进器：数量为 1 时减号灰色不可点；规格字号加大便于点按 */
+  .cart-qty { transition:none; }
+  .cart-qty.is-off { color:var(--border); border-color:var(--border); cursor:not-allowed; }
+  .cart-spec { font-size:12px; line-height:1.4; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 px-4 pt-4 pb-3 border-b  border-[#b9b9b6] flex items-end justify-between">
+<div>
+<h1 class=" text-[22px] font-bold leading-none">购物车</h1>
+</div>
+<button class="soft-card px-2.5 py-[5px] text-[10px]" id="manageBtn" type="button">管理</button>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-3">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] text-[#8a8a8a]">共 4 件 · 已选 <span id="countText">2</span> 件</span>
+<a class="text-[10px] underline decoration-dashed underline-offset-2" href="home.html">继续逛逛</a>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- 商品 1 -->
+<div class="card flex gap-2.5 p-2.5" data-item="">
+<input aria-label="选择颈椎按摩仪" checked="" class="item-check w-4 h-4 mt-[2px] accent-[#1b1b1b] flex-shrink-0" data-price="399" data-tags="健康 · 实用" data-scene="长辈生日 / 节庆问候" data-match="96%" data-name="颈椎按摩仪 · 温热款" type="checkbox"/>
+<div class="media-photo w-[70px] h-[70px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<a class="text-[12px] font-bold leading-tight" href="gift-detail.html">颈椎按摩仪 · 温热款</a>
+<button aria-label="删除商品" class="cart-del no-hover" type="button">
+<svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>
+</button>
+</div>
+<button aria-label="修改规格：礼盒装 · 灰色" class="cart-spec text-[#4a4a4a] mt-1 underline decoration-dashed" data-spec="礼盒装 · 灰色" type="button">礼盒装 · 灰色</button>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[13px] font-bold">¥ 399</span>
+<div class="flex items-center gap-1.5">
+<button aria-label="减少数量" class="cart-qty cart-minus soft-card w-6 h-6 grid place-items-center text-[13px] is-off" disabled="" type="button">−</button>
+<span class="cart-num text-[11px] w-5 text-center">1</span>
+<button aria-label="增加数量" class="cart-qty cart-plus soft-card w-6 h-6 grid place-items-center text-[13px]" type="button">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 商品 2 -->
+<div class="card flex gap-2.5 p-2.5" data-item="">
+<input aria-label="选择陶瓷茶具" checked="" class="item-check w-4 h-4 mt-[2px] accent-[#1b1b1b] flex-shrink-0" data-price="486" data-tags="实用 · 礼盒" data-scene="长辈生日 / 乔迁" data-match="89%" data-name="手工陶瓷茶具 6 件套" type="checkbox"/>
+<div class="media-photo w-[70px] h-[70px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<a class="text-[12px] font-bold leading-tight" href="gift-detail.html">手工陶瓷茶具 6 件套</a>
+<button aria-label="删除商品" class="cart-del no-hover" type="button">
+<svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>
+</button>
+</div>
+<button aria-label="修改规格：礼盒装 · 米白" class="cart-spec text-[#4a4a4a] mt-1 underline decoration-dashed" data-spec="礼盒装 · 米白" type="button">礼盒装 · 米白</button>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[13px] font-bold">¥ 486</span>
+<div class="flex items-center gap-1.5">
+<button aria-label="减少数量" class="cart-qty cart-minus soft-card w-6 h-6 grid place-items-center text-[13px] is-off" disabled="" type="button">−</button>
+<span class="cart-num text-[11px] w-5 text-center">1</span>
+<button aria-label="增加数量" class="cart-qty cart-plus soft-card w-6 h-6 grid place-items-center text-[13px]" type="button">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 商品 3 -->
+<div class="card flex gap-2.5 p-2.5" data-item="">
+<input aria-label="选择香薰礼盒" class="item-check w-4 h-4 mt-[2px] accent-[#1b1b1b] flex-shrink-0" data-price="458" data-tags="高颜值 · 浪漫" data-scene="纪念日 / 生日" data-match="85%" data-name="轻奢香薰礼盒" type="checkbox"/>
+<div class="media-photo w-[70px] h-[70px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<a class="text-[12px] font-bold leading-tight" href="gift-detail.html">轻奢香薰礼盒</a>
+<button aria-label="删除商品" class="cart-del no-hover" type="button">
+<svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>
+</button>
+</div>
+<button aria-label="修改规格：单支 · 雪松调" class="cart-spec text-[#4a4a4a] mt-1 underline decoration-dashed" data-spec="单支 · 雪松调" type="button">单支 · 雪松调</button>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[13px] font-bold">¥ 458</span>
+<div class="flex items-center gap-1.5">
+<button aria-label="减少数量" class="cart-qty cart-minus soft-card w-6 h-6 grid place-items-center text-[13px] is-off" disabled="" type="button">−</button>
+<span class="cart-num text-[11px] w-5 text-center">1</span>
+<button aria-label="增加数量" class="cart-qty cart-plus soft-card w-6 h-6 grid place-items-center text-[13px]" type="button">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 商品 4 -->
+<div class="card flex gap-2.5 p-2.5" data-item="">
+<input aria-label="选择乳胶枕" class="item-check w-4 h-4 mt-[2px] accent-[#1b1b1b] flex-shrink-0" data-price="258" data-tags="健康 · 实用" data-scene="父母日常 / 生日" data-match="82%" data-name="天然乳胶枕 · 护颈" type="checkbox"/>
+<div class="media-photo w-[70px] h-[70px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<a class="text-[12px] font-bold leading-tight" href="gift-detail.html">天然乳胶枕 · 护颈</a>
+<button aria-label="删除商品" class="cart-del no-hover" type="button">
+<svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg>
+</button>
+</div>
+<button aria-label="修改规格：标准款 · 米白" class="cart-spec text-[#4a4a4a] mt-1 underline decoration-dashed" data-spec="标准款 · 米白" type="button">标准款 · 米白</button>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[13px] font-bold">¥ 258</span>
+<div class="flex items-center gap-1.5">
+<button aria-label="减少数量" class="cart-qty cart-minus soft-card w-6 h-6 grid place-items-center text-[13px] is-off" disabled="" type="button">−</button>
+<span class="cart-num text-[11px] w-5 text-center">1</span>
+<button aria-label="增加数量" class="cart-qty cart-plus soft-card w-6 h-6 grid place-items-center text-[13px]" type="button">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- 固定底部购买栏：横线与白底与商品列表分隔，提示词置于按钮下方 -->
+<div class="flex-shrink-0 relative z-10 bg-white border-t-[1.5px] border-[#1b1b1b] px-4 pt-2.5 pb-2">
+<button class="card w-full py-2.5 bg-[#1b1b1b] text-white text-[12px] font-bold" id="compareBtn" type="button">购买选中的商品（<span id="compareCount">2</span>）</button>
+</div>
+<!-- 对比结果浮层 -->
+<div class="hidden absolute inset-0 z-40 bg-[#1b1b1b]/30" id="compareMask" data-drawer="bottom" data-drawer-self-mask>
+<div class="absolute left-0 right-0 bottom-0 bg-white border-t-[1.5px] border-[#1b1b1b] rounded-t-[14px] px-4 pt-3 pb-4 max-h-[80%] flex flex-col">
+<div class="flex items-center justify-between flex-shrink-0">
+<h2 class=" text-[20px] font-bold leading-none">购买确认</h2>
+<button aria-label="关闭对比结果" class="soft-card w-8 h-8 grid place-items-center" id="compareClose" type="button">
+<svg aria-hidden="true" class="text-[15px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+</button>
+</div>
+<div class="text-[10px] text-[#8a8a8a] mt-1.5 flex-shrink-0">已选 <span id="comparePicked">2</span> 件 · 请确认商品与金额</div>
+<div class="mt-2.5 overflow-y-auto main-scroll flex-1 min-h-0 flex flex-col gap-2.5" id="compareList"></div>
+<div class="surface-card mt-3 p-3 flex-shrink-0">
+<div class="flex items-center gap-1.5">
+<svg aria-hidden="true" class="text-[14px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8h6M9 12h6"/></svg>
+<span class="text-[11px] font-bold">订单小结</span>
+</div>
+<p class="text-[10px] text-[#8a8a8a] mt-1.5 leading-relaxed" id="compareSummary"></p>
+</div>
+<button class="card w-full py-3 mt-3 bg-[#1b1b1b] text-white text-[12px] font-bold text-center block flex-shrink-0" id="submitOrder" type="button">提交订单</button>
+</div>
+</div>
+<!-- 底部 Tab：礼品池 / 关系 / 社区 / 购物车 / 我的 -->
+<nav class="flex-shrink-0 relative border-t-[1.5px] border-[#1b1b1b] grid grid-cols-5 bg-white">
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="home.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7C10 7 8 6.6 8 5a2 2 0 0 1 4 0"/><path d="M12 7c2 0 4-.4 4-2a2 2 0 0 0-4 0"/></svg>礼品池
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="relation.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.8 6.5-5.8 1 0 2 .2 2.9.6"/><path d="M17.5 20.5s-4-2.6-4-5.3a2.4 2.4 0 0 1 4-1.7 2.4 2.4 0 0 1 4 1.7c0 2.7-4 5.3-4 5.3z"/></svg>关系
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="community.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>探索
+      </a>
+<a class="bg-[#1b1b1b] text-white flex flex-col items-center gap-[3px] py-[7px] text-[10px] font-bold" href="cart.html" tab-active>
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h8.2a1 1 0 0 0 1-.8L20 8H7"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>购物车
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="mine.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>我的
+      </a>
+</nav>
+</div>
+<script>
+    var checks = document.querySelectorAll('.item-check');
+    var compareCount = document.getElementById('compareCount');
+    var countText = document.getElementById('countText');
+    var compareBtn = document.getElementById('compareBtn');
+    var manageBtn = document.getElementById('manageBtn');
+    var manageMode = false;
+
+    function refresh() {
+      var n = 0;
+      checks.forEach(function (c) { if (c.checked) n += 1; });
+      compareCount.textContent = n;
+      countText.textContent = n;
+      compareBtn.textContent = '购买选中的商品（' + n + '）';
+      compareBtn.disabled = n === 0;
+      compareBtn.classList.toggle('opacity-40', n === 0);
+    }
+
+    checks.forEach(function (c) {
+      c.addEventListener('change', refresh);
+    });
+
+    manageBtn.addEventListener('click', function () {
+      manageMode = !manageMode;
+      manageBtn.textContent = manageMode ? '完成' : '管理';
+      document.querySelectorAll('[data-item]').forEach(function (row) {
+        row.querySelector('.media-photo').classList.toggle('opacity-50', manageMode);
+      });
+      if (manageMode) {
+        compareBtn.textContent = '删除选中的商品（' + compareCount.textContent + '）';
+      } else {
+        refresh();
+      }
+    });
+
+    var compareMask = document.getElementById('compareMask');
+    var compareList = document.getElementById('compareList');
+    var compareSummary = document.getElementById('compareSummary');
+    var comparePicked = document.getElementById('comparePicked');
+
+    function buildOrder() {
+      var picked = [];
+      checks.forEach(function (c) {
+        if (!c.checked) return;
+        picked.push({
+          name: c.getAttribute('data-name'),
+          price: Number(c.getAttribute('data-price')),
+          tags: c.getAttribute('data-tags'),
+          scene: c.getAttribute('data-scene'),
+        match: c.getAttribute('data-match'),
+        spec: c.closest('[data-item]').querySelector('.cart-spec').getAttribute('data-spec'),
+        qty: Number(c.closest('[data-item]').querySelector('.cart-num').textContent),
+        link: c.closest('[data-item]').querySelector('a').getAttribute('href')
+      });
+      });
+      picked.sort(function (a, b) { return a.price - b.price; });
+      comparePicked.textContent = picked.length;
+      compareList.innerHTML = picked.map(function (p, i) {
+        return '<a class="card block p-2.5" href="' + p.link + '">' +
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-[12px] font-bold leading-tight">' + (i + 1) + '. ' + p.name + ' ×' + p.qty + '</span>' +
+          '<span class="text-[13px] font-bold flex-shrink-0">¥ ' + p.price + '</span>' +
+          '</div>' +
+          '<div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[9px] text-[#4a4a4a]">' +
+          '<div><span class="text-[#8a8a8a] block">匹配度</span>' + p.match + '</div>' +
+          '<div><span class="text-[#8a8a8a] block">规格</span>' + p.spec + '</div>' +
+          '<div><span class="text-[#8a8a8a] block">场景</span>' + p.scene + '</div>' +
+          '</div></a>';
+      }).join('');
+      var diff = picked.length > 1 ? picked[picked.length - 1].price - picked[0].price : 0;
+      var total = picked.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+      compareSummary.textContent = '共 ' + picked.length + ' 件商品，商品金额合计 ¥' + total + '。确认后将进入模拟支付，实际支付能力需后端订单系统接入。';
+    }
+
+    compareBtn.addEventListener('click', function () {
+      if (manageMode) return;
+      var n = 0;
+      checks.forEach(function (c) { if (c.checked) n += 1; });
+      if (n === 0) return;
+      buildOrder();
+      compareMask.classList.remove('hidden');
+    });
+
+    document.getElementById('compareClose').addEventListener('click', function () {
+      compareMask.classList.add('hidden');
+    });
+
+    compareMask.addEventListener('click', function (e) {
+      if (e.target === compareMask) compareMask.classList.add('hidden');
+    });
+
+    document.getElementById('submitOrder').addEventListener('click', function () {
+      compareMask.classList.add('hidden');
+      alert('演示订单已提交，支付与库存能力待后端接入。');
+    });
+
+    // 数量加减：数量 1 时减号灰色且不可点；点规格直接打开礼品详情的购买抽屉，并带入当前规格与份数
+    document.querySelectorAll('[data-item]').forEach(function (row) {
+      var num = row.querySelector('.cart-num');
+      var minus = row.querySelector('.cart-minus');
+      var plus = row.querySelector('.cart-plus');
+      minus.addEventListener('click', function () {
+        var n = Number(num.textContent);
+        if (n <= 1) return;
+        num.textContent = n - 1;
+        minus.classList.toggle('is-off', n - 1 <= 1);
+        minus.disabled = n - 1 <= 1;
+      });
+      plus.addEventListener('click', function () {
+        var n = Number(num.textContent) + 1;
+        num.textContent = n;
+        minus.classList.remove('is-off');
+        minus.disabled = false;
+      });
+      row.querySelector('.cart-spec').addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var spec = encodeURIComponent(row.querySelector('.cart-spec').getAttribute('data-spec'));
+        location.href = 'gift-detail.html?buy=1&spec=' + spec + '&qty=' + num.textContent;
+      });
+    });
+
+    refresh();
+  </script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

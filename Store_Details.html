@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>店铺详情 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color:transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .bar { height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+  .bar > span { display:block; height:100%; background:var(--primary); }
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body>
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center px-3 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回店铺" class="w-8 h-8 soft-card grid place-items-center flex-shrink-0" href="shop.html">
+<svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="flex-1 text-center text-[14px] font-bold">店铺详情</h1>
+<span class="w-8 h-8 flex-shrink-0"></span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto main-scroll px-4 pt-3 pb-5">
+<!-- 店铺信息 -->
+<section class="flex items-center gap-3">
+<span class="w-12 h-12 soft-card grid place-items-center text-[20px] font-bold flex-shrink-0">✕</span>
+<div class="flex-1 min-w-0">
+<div class="text-[13px] font-bold">礼品之心优选店</div>
+<div class="mt-1 text-[10px] text-[#8a8a8a]">★ ★ ★ ★ ★ 5.0 · 999 人关注</div>
+</div>
+<button class="soft-card px-2 py-[5px] text-[10px] whitespace-nowrap" id="followBtn" type="button">+ 关注</button>
+</section>
+<div class="soft-card mt-3 px-3 py-2 text-[10px] text-[#4a4a4a]">榜 · 入选礼品店铺热卖榜 <span class="float-right">›</span></div>
+<!-- 店铺人气 -->
+<section class="mt-5">
+<h2 class=" text-[17px] font-bold">店铺人气</h2>
+<div class="soft-card mt-2 px-3 py-2.5 text-[11px] flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#1b1b1b] text-white grid place-items-center text-[9px]">✓</span>免费上门退换</div>
+</section>
+<!-- 店铺体验 -->
+<section class="mt-5">
+<h2 class=" text-[17px] font-bold">店铺体验</h2>
+<div class="mt-3 flex flex-col gap-3">
+<div class="grid grid-cols-[92px_34px_1fr] items-center gap-2 text-[11px]"><span class="text-[#4a4a4a]">物流履约</span><span class="font-bold">9.5 <span class="text-[9px] text-[#8a8a8a]">高</span></span><div class="bar"><span style="width:95%"></span></div></div>
+<div class="grid grid-cols-[92px_34px_1fr] items-center gap-2 text-[11px]"><span class="text-[#4a4a4a]">商品质量</span><span class="font-bold">8.4 <span class="text-[9px] text-[#8a8a8a]">中</span></span><div class="bar"><span style="width:84%"></span></div></div>
+<div class="grid grid-cols-[92px_34px_1fr] items-center gap-2 text-[11px]"><span class="text-[#4a4a4a]">售后服务</span><span class="font-bold">8.9 <span class="text-[9px] text-[#8a8a8a]">中</span></span><div class="bar"><span style="width:89%"></span></div></div>
+<div class="grid grid-cols-[92px_34px_1fr] items-center gap-2 text-[11px]"><span class="text-[#4a4a4a]">客服咨询</span><span class="font-bold">9.5 <span class="text-[9px] text-[#8a8a8a]">高</span></span><div class="bar"><span style="width:95%"></span></div></div>
+</div>
+</section>
+<!-- 信息条目 -->
+<section class="mt-5 border-t  border-[#c8c8c5]">
+<button class="w-full flex items-center justify-between py-3 text-[12px] border-b  border-[#c8c8c5]" data-sheet="license" type="button">
+<span>证照信息</span><span class="text-[15px] text-[#4a4a4a]">▣</span>
+</button>
+<button class="w-full flex items-center justify-between py-3 text-[12px] border-b  border-[#c8c8c5]" data-sheet="qr" type="button">
+<span>店铺二维码</span><span class="text-[15px] text-[#4a4a4a]">▦</span>
+</button>
+<div class="flex items-center justify-between py-3 text-[12px] border-b  border-[#c8c8c5]"><span class="text-[#4a4a4a]">店铺简介</span><span class="text-[11px] text-[#8a8a8a]">让每一份心意都被好好接住</span></div>
+<div class="flex items-center justify-between py-3 text-[12px] border-b  border-[#c8c8c5]"><span class="text-[#4a4a4a]">开店时间</span><span class="text-[11px] text-[#8a8a8a]">2025-04-01</span></div>
+</section>
+</main>
+<!-- 自下而上的信息子窗口：图片仍以占位框形式展示 -->
+<div class="hidden absolute inset-0 z-40 bg-[#1b1b1b]/30" id="infoMask" data-drawer="bottom" data-drawer-self-mask>
+<div class="absolute left-3 right-3 bottom-4 bg-white border-[1.5px] border-[#1b1b1b] rounded-t-[14px] px-4 pt-4 pb-5">
+<div class="flex items-center justify-between">
+<h2 class=" text-[18px] font-bold" id="infoTitle">证照信息</h2>
+<button aria-label="关闭" class="w-7 h-7 soft-card grid place-items-center" id="infoClose" type="button">
+<svg aria-hidden="true" class="text-[14px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+<div class="surface-card mt-3 h-[220px] grid place-items-center text-[11px] text-[#8a8a8a]" id="infoBody">证照图片占位</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    var mask = document.getElementById('infoMask');
+    var title = document.getElementById('infoTitle');
+    var body = document.getElementById('infoBody');
+    document.querySelectorAll('[data-sheet]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.getAttribute('data-sheet') === 'license') {
+          title.textContent = '证照信息';
+          body.textContent = '营业执照 / 资质图片占位';
+        } else {
+          title.textContent = '店铺二维码';
+          body.textContent = '二维码图片占位';
+        }
+        mask.classList.remove('hidden');
+      });
+    });
+    document.getElementById('infoClose').addEventListener('click', function () { mask.classList.add('hidden'); });
+    mask.addEventListener('click', function (e) { if (e.target === mask) mask.classList.add('hidden'); });
+    var follow = document.getElementById('followBtn');
+    follow.addEventListener('click', function () {
+      var on = follow.textContent.indexOf('已关注') === -1;
+      follow.textContent = on ? '已关注' : '+ 关注';
+      follow.style.background = on ? 'var(--primary)' : '';
+      follow.style.color = on ? 'var(--card)' : '';
+    });
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

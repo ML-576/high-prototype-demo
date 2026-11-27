@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>我的 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  .sub-scroll { scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+  .sub-scroll::-webkit-scrollbar { width:4px; }
+  .sub-scroll::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+  /* 翻页箭头三态：首尾各有一侧灰色不可点，中间两侧均可点 */
+  .page-arrow.is-off { color:var(--border); border-color:var(--border); cursor:not-allowed; }
+  .logi-tab.is-on { background:var(--primary); color:var(--card); font-weight:700; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 px-4 pt-4 pb-3 border-b  border-[#b9b9b6]">
+<div class="flex items-center justify-between">
+<div>
+<h1 class=" text-[22px] font-bold leading-none">我的</h1>
+</div>
+<!-- 设置：右上角齿轮，打开向下抽屉 -->
+<button aria-label="设置" class="w-9 h-9 card grid place-items-center" id="settingBtn" title="设置" type="button">
+<svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.5h5.2l.7 2.4 2 .9 2.2-1.2 2.6 4.5-1.8 1.8v2.2l1.8 1.8-2.6 4.5-2.2-1.2-2 .9-.7 2.4H9.4l-.7-2.4-2-.9-2.2 1.2L2 16.5l1.8-1.8v-2.2L2 10.7l2.6-4.5 2.2 1.2 2-.9z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-4">
+<!-- 头像与昵称 -->
+<section class="flex items-center gap-3 mt-3">
+<img alt="用户头像" class="avatar-img w-14 h-14 flex-shrink-0" src="avatar-1.svg"/>
+<div class="flex-1">
+<div class="flex items-center gap-1.5">
+<h2 class="text-[17px] font-bold">张三</h2>
+<span class="mine-badge no-hover soft-card px-1.5 py-[1px] text-[9px]">普通用户</span>
+</div>
+<div class="text-[10px] text-[#8a8a8a] mt-1">送礼新手 · 已记录 13 位关系人</div>
+<a class="soft-card px-2 py-[3px] text-[9px] mt-1.5" href="Account_info.html">编辑资料</a>
+</div>
+</section>
+<!-- 数据区 -->
+<section class="mine-stats no-hover card mt-4 grid grid-cols-3 divide-x  divide-[#c8c8c5] py-2.5">
+<div class="flex flex-col items-center gap-1"><span class="text-[16px] font-bold leading-none">24</span><span class="text-[10px] text-[#4a4a4a]">关注</span></div>
+<div class="flex flex-col items-center gap-1"><span class="text-[16px] font-bold leading-none">108</span><span class="text-[10px] text-[#4a4a4a]">粉丝</span></div>
+<div class="flex flex-col items-center gap-1"><span class="text-[16px] font-bold leading-none">326</span><span class="text-[10px] text-[#4a4a4a]">获赞</span></div>
+</section>
+<!-- 我的服务：4 个一组，左右箭头翻组 -->
+<section class="mt-4">
+<h3 class="text-[11px] text-[#8a8a8a] mb-2">我的服务</h3>
+<div class="flex items-stretch soft-card overflow-hidden" id="tabRow">
+<span class="service-indicator" id="serviceIndicator"></span>
+<button aria-label="上一组功能" class="page-arrow is-off w-8 flex-shrink-0 grid place-items-center text-[15px] border-r border-[#c8c8c5]" id="tabPrev" type="button">‹</button>
+<div class="flex-1 min-w-0 flex">
+<div class="tab-group flex-1 min-w-0 flex" data-group="0" id="tabGroup0">
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] border-r border-[#c8c8c5] whitespace-nowrap" data-tab="fav" type="button">收藏</button>
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] border-r border-[#c8c8c5] whitespace-nowrap" data-tab="posts" type="button">帖子</button>
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] border-r border-[#c8c8c5] whitespace-nowrap" data-tab="orders" type="button">购买记录</button>
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] whitespace-nowrap" data-tab="logistics" type="button">物流详情</button>
+</div>
+<div class="tab-group flex-1 min-w-0 flex hidden" data-group="1" id="tabGroup1">
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] border-r border-[#c8c8c5] whitespace-nowrap" data-tab="reports" type="button">举报记录</button>
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] border-r border-[#c8c8c5] whitespace-nowrap" data-tab="footprint" type="button">浏览足迹</button>
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] border-r border-[#c8c8c5] whitespace-nowrap" data-tab="coupons" type="button">优惠券</button>
+<button class="tab-btn flex-1 min-w-0 py-2 text-[10px] whitespace-nowrap" data-tab="serviceLog" type="button">客服记录</button>
+</div>
+</div>
+<button aria-label="下一组功能" class="page-arrow w-8 flex-shrink-0 grid place-items-center text-[15px] border-l border-[#c8c8c5]" id="tabNext" type="button">›</button>
+</div>
+<!-- 子画布 -->
+<div class="surface-card mt-2 h-[300px] flex flex-col overflow-hidden" id="subCanvas">
+<div class="flex-1 min-h-0 overflow-y-auto sub-scroll p-2.5" id="subScroll">
+
+<!-- 收藏 -->
+<div class="sub-page" data-page="fav" style="display:none;">
+<div class="flex items-center justify-between px-1 mb-1.5 text-[9px] text-[#8a8a8a]"><span>礼物名</span><span>价格</span></div>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5 mb-2" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">恒温足浴盆</span><span class="text-[11px] whitespace-nowrap">¥ 329</span></a>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">天然乳胶枕</span><span class="text-[11px] whitespace-nowrap">¥ 258</span></a>
+</div>
+
+<!-- 帖子 -->
+<div class="sub-page" data-page="posts" style="display:none;">
+<div class="text-[10px] text-[#8a8a8a] mb-1.5">我发布的 · 0 篇</div>
+<div class="surface-card p-2 text-[10px] text-[#8a8a8a] mb-2.5">还没有发布过帖子</div>
+<div class="text-[10px] text-[#8a8a8a] mb-1.5">我收藏的 · 3 篇</div>
+<a class="soft-card p-2.5 mb-2 flex items-center gap-2" href="community_post.html"><img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-5.svg"/><div class="flex-1 min-w-0"><div class="text-[11px] font-bold">小林不加班</div><div class="text-[10px] text-[#4a4a4a] mt-0.5 truncate">给妈妈挑生日礼物挑了两周，最后选了按摩仪……</div></div></a>
+<a class="soft-card p-2.5 mb-2 flex items-center gap-2" href="community_post.html"><img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-1.svg"/><div class="flex-1 min-w-0"><div class="text-[11px] font-bold">阿哲的礼物清单</div><div class="text-[10px] text-[#4a4a4a] mt-0.5 truncate">纪念日礼物预算 500，香薰 + 手写卡片组合……</div></div></a>
+<a class="soft-card p-2.5 flex items-center gap-2" href="community_post.html"><img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-2.svg"/><div class="flex-1 min-w-0"><div class="text-[11px] font-bold">礼盒控·Mia</div><div class="text-[10px] text-[#4a4a4a] mt-0.5 truncate">提醒：给同事送礼物别选太私人的东西……</div></div></a>
+</div>
+
+<!-- 购买记录 -->
+<div class="sub-page" data-page="orders" style="display:none;">
+<div class="flex items-center justify-between px-1 mb-1.5 text-[9px] text-[#8a8a8a]"><span>礼物名</span><span>价格</span></div>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5 mb-2" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">围巾</span><span class="text-[11px] whitespace-nowrap">¥ 269</span></a>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5 mb-2" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">钢笔</span><span class="text-[11px] whitespace-nowrap">¥ 328</span></a>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5 mb-2" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">香薰</span><span class="text-[11px] whitespace-nowrap">¥ 199</span></a>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5 mb-2" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">挂耳咖啡</span><span class="text-[11px] whitespace-nowrap">¥ 89</span></a>
+<a class="soft-card flex items-center justify-between gap-2 px-3 py-2.5" href="gift-detail.html"><span class="text-[11px] font-bold leading-tight">耳机</span><span class="text-[11px] whitespace-nowrap">¥ 699</span></a>
+</div>
+
+<!-- 物流详情：4 个子标签，切换方式同我的服务 -->
+<div class="sub-page" data-page="logistics" style="display:none;">
+<div class="flex gap-1 mb-2">
+<button class="logi-tab is-on flex-1 py-1.5 text-[9px] soft-card" data-logi="arriving" type="button">即收货</button>
+<button class="logi-tab flex-1 py-1.5 text-[9px] soft-card" data-logi="pending" type="button">待发货</button>
+<button class="logi-tab flex-1 py-1.5 text-[9px] soft-card" data-logi="transit" type="button">正在路上</button>
+<button class="logi-tab flex-1 py-1.5 text-[9px] soft-card" data-logi="after" type="button">退款/售后</button>
+</div>
+<div class="logi-page" data-logi-page="arriving">
+<div class="soft-card p-2 mb-2 text-[10px]"><span class="font-bold">养生按摩仪 · 礼盒装</span><div class="text-[#8a8a8a] mt-1">今日 18:00 前送达 · 北京市海淀区</div></div>
+</div>
+<div class="logi-page" data-logi-page="pending" style="display:none;">
+<div class="soft-card p-2 mb-2 text-[10px]"><span class="font-bold">手工陶瓷茶具 6 件套</span><div class="text-[#8a8a8a] mt-1">商家备货中 · 预计明日发出</div></div>
+<div class="soft-card p-2 text-[10px]"><span class="font-bold">轻奢香薰礼盒</span><div class="text-[#8a8a8a] mt-1">待发货 · 已付款</div></div>
+</div>
+<div class="logi-page" data-logi-page="transit" style="display:none;">
+<div class="soft-card p-2 mb-2 text-[10px]"><span class="font-bold">羊绒围巾 · 经典格纹</span><div class="text-[#8a8a8a] mt-1">已到北京转运中心 · 预计明日送达</div></div>
+</div>
+<div class="logi-page" data-logi-page="after" style="display:none;">
+<div class="soft-card p-2 mb-2 text-[10px]"><span class="font-bold">天然乳胶枕 · 护颈</span><div class="text-[#8a8a8a] mt-1">退款处理中 · 已寄回商品</div></div>
+</div>
+</div>
+
+<!-- 举报记录 -->
+<div class="sub-page" data-page="reports" style="display:none;">
+<div class="text-[10px] text-[#8a8a8a] mb-1.5">共 1 条反馈</div>
+<div class="soft-card p-2.5 text-[10px] leading-relaxed"><div class="font-bold text-[11px]">礼品之心优选店</div><div class="text-[#8a8a8a] mt-1">商品描述与实际不符 · 处理中</div><div class="text-[#9a9a9a] mt-1">2026-11-20 提交</div></div>
+</div>
+<!-- 浏览足迹 -->
+<div class="sub-page" data-page="footprint" style="display:none;">
+<a class="soft-card flex items-center justify-between px-3 py-2.5 mb-2" href="gift-detail.html"><span class="text-[11px]">养生按摩仪 · 礼盒装</span><span class="text-[9px] text-[#8a8a8a]">刚刚</span></a>
+<a class="soft-card flex items-center justify-between px-3 py-2.5" href="gift-detail.html"><span class="text-[11px]">足浴盆 · 恒温款</span><span class="text-[9px] text-[#8a8a8a]">昨天</span></a>
+</div>
+<!-- 优惠券 -->
+<div class="sub-page" data-page="coupons" style="display:none;">
+<div class="soft-card p-3 mb-2 text-[11px]"><span class="font-bold">满 300 减 30</span><div class="text-[9px] text-[#8a8a8a] mt-1">礼品池通用 · 12月31日到期</div></div>
+<div class="soft-card p-3 text-[11px]"><span class="font-bold">新客立减 20</span><div class="text-[9px] text-[#8a8a8a] mt-1">仅限首单</div></div>
+</div>
+<!-- 客服记录 -->
+<div class="sub-page" data-page="serviceLog" style="display:none;">
+<a class="soft-card block p-2.5 mb-2 text-[10px]" href="Customer_Service.html"><span class="font-bold text-[11px]">礼品之心优选店</span><div class="text-[#8a8a8a] mt-1">礼盒包装与贺卡咨询 · 已回复</div></a>
+</div>
+<!-- 空态 -->
+<div class="sub-page h-full grid place-items-center text-[10px] text-[#8a8a8a]" data-page="empty" style="display:none;">选择上方功能查看内容</div>
+</div>
+</div>
+</section>
+<div class="soft-card mt-3 p-3 flex items-center gap-2">
+<svg aria-hidden="true" class="text-[16px] text-[#4a4a4a] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M18.4 5.6l-3.9 3.9M5.6 18.4l3.9-3.9M18.4 18.4l-3.9-3.9"/></svg>
+<span class="text-[10px] text-[#4a4a4a] flex-1">配送、售后与溯源问题，可联系在线客服</span>
+<span class="text-[11px]">›</span>
+</div>
+</main>
+<!-- 底部 Tab -->
+<nav class="flex-shrink-0 relative border-t-[1.5px] border-[#1b1b1b] grid grid-cols-5 bg-white">
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="home.html"><svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7C10 7 8 6.6 8 5a2 2 0 0 1 4 0"/></svg>礼品池</a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="relation.html"><svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.8 6.5-5.8"/><path d="M17.5 20.5s-4-2.6-4-5.3a2.4 2.4 0 0 1 4-1.7 2.4 2.4 0 0 1 4 1.7c0 2.7-4 5.3-4 5.3z"/></svg>关系</a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="community.html"><svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>探索</a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="cart.html"><svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h8.2L20 8H7"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>购物车</a>
+<a class="bg-[#1b1b1b] text-white flex flex-col items-center gap-[3px] py-[7px] text-[10px] font-bold" href="mine.html" tab-active><svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>我的</a>
+</nav>
+<!-- 设置：从上往下的抽屉 -->
+<div class="hidden absolute inset-0 z-40" id="settingsDrawer" data-drawer="top">
+<div class="absolute inset-0 bg-[#1b1b1b]/30" id="settingsMask"></div>
+<div class="absolute left-0 right-0 top-0 bg-white border-b-[1.5px] border-[#1b1b1b] px-4 pt-3 pb-4">
+<div class="flex items-center justify-between">
+<h2 class=" text-[18px] font-bold">设置</h2>
+<button aria-label="收起设置" class="w-8 h-8 soft-card grid place-items-center" id="settingsClose" type="button">
+<svg aria-hidden="true" class="text-[14px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+<div class="mt-2 divide-y  divide-[#d8d8d5]">
+<label class="flex items-center justify-between py-2.5 text-[11px]"><span>深色模式</span><span class="hifi-switch"><input type="checkbox" data-theme-switch aria-label="深色模式"><span class="hifi-switch-track"></span></span></label><a class="flex items-center justify-between py-2.5 text-[11px]" href="settings.html"><span>更多设置</span><span class="text-[10px] text-[#8a8a8a]">查看全部 ›</span></a><div class="flex items-center justify-between py-2.5 text-[11px]"><span>重要日子提醒</span><span class="soft-card px-1.5 py-[1px] text-[9px]">已开启</span></div>
+<div class="flex items-center justify-between py-2.5 text-[11px]"><span>AI 读取关系档案</span><span class="soft-card px-1.5 py-[1px] text-[9px]">已授权</span></div>
+<a class="flex items-center justify-between py-2.5 text-[11px]" href="Receiving_address.html"><span>默认收货地址</span><span class="text-[10px] text-[#8a8a8a]">未设置 ›</span></a>
+<a class="flex items-center justify-between py-2.5 text-[11px]" href="About_us.html"><span>关于我们</span><span class="text-[10px] text-[#8a8a8a]">查看介绍 ›</span></a>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    var pages = document.querySelectorAll('.sub-page');
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var subScroll = document.getElementById('subScroll');
+    var pageIndex = 0;
+    var tabGroups = document.querySelectorAll('.tab-group');
+    var prev = document.getElementById('tabPrev');
+    var next = document.getElementById('tabNext');
+    var tabRow = document.getElementById('tabRow');
+    var indicator = document.getElementById('serviceIndicator');
+
+    /* 绿色底框滑动到当前服务按钮，文字颜色同步淡入淡出 */
+    function moveIndicator(btn) {
+      if (!btn) { indicator.style.opacity = '0'; return; }
+      var rowRect = tabRow.getBoundingClientRect();
+      var rect = btn.getBoundingClientRect();
+      indicator.style.left = (rect.left - rowRect.left) + 'px';
+      indicator.style.width = rect.width + 'px';
+      indicator.style.opacity = '1';
+    }
+
+    function showPage(name) {
+      pages.forEach(function (p) {
+        var on = p.getAttribute('data-page') === name;
+        p.style.display = on ? (name === 'empty' ? 'grid' : 'block') : 'none';
+      });
+      var activeBtn = null;
+      tabBtns.forEach(function (b) {
+        var on = b.getAttribute('data-tab') === name;
+        b.classList.toggle('is-active', on);
+        if (on && !b.closest('.tab-group').classList.contains('hidden')) activeBtn = b;
+      });
+      moveIndicator(activeBtn);
+      subScroll.scrollTop = 0;
+    }
+
+    function renderGroups() {
+      tabGroups.forEach(function (g, i) { g.classList.toggle('hidden', i !== pageIndex); });
+      // 三态：首组只能向右、末组只能向左、中间双向
+      var canPrev = pageIndex > 0;
+      var canNext = pageIndex < tabGroups.length - 1;
+      prev.classList.toggle('is-off', !canPrev);
+      prev.disabled = !canPrev;
+      next.classList.toggle('is-off', !canNext);
+      next.disabled = !canNext;
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () { showPage(btn.getAttribute('data-tab')); });
+    });
+    function followVisibleTab() {
+      var buttons = Array.prototype.slice.call(tabGroups[pageIndex].querySelectorAll('.tab-btn'));
+      var active = buttons.filter(function (b) { return b.classList.contains('is-active'); })[0];
+      moveIndicator(active || buttons[0]);
+    }
+    prev.addEventListener('click', function () { if (pageIndex > 0) { pageIndex -= 1; renderGroups(); followVisibleTab(); } });
+    next.addEventListener('click', function () { if (pageIndex < tabGroups.length - 1) { pageIndex += 1; renderGroups(); followVisibleTab(); } });
+
+    // 物流详情 4 个子标签
+    var logiTabs = document.querySelectorAll('.logi-tab');
+    var logiPages = document.querySelectorAll('.logi-page');
+    logiTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-logi');
+        logiTabs.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        logiPages.forEach(function (p) { p.style.display = p.getAttribute('data-logi-page') === key ? 'block' : 'none'; });
+        subScroll.scrollTop = 0;
+      });
+    });
+
+    // 设置抽屉
+    var drawer = document.getElementById('settingsDrawer');
+    document.getElementById('settingBtn').addEventListener('click', function () { drawer.classList.remove('hidden'); });
+    document.getElementById('settingsClose').addEventListener('click', function () { drawer.classList.add('hidden'); });
+    document.getElementById('settingsMask').addEventListener('click', function () { drawer.classList.add('hidden'); });
+
+    renderGroups();
+    showPage('fav');
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>客服 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color:transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .bubble { border:1.3px solid var(--ink-3); border-radius:9px 10px 8px 11px/10px 8px 11px 9px; }
+  .hold { background:var(--primary); color:var(--card); }
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body>
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<!-- 头部：返回 / 店铺头像与名称 / 横线 -->
+<header class="flex-shrink-0 border-b-[1.5px] border-[#1b1b1b]">
+<div class="flex items-center gap-2 px-3 py-3">
+<a aria-label="返回店铺" class="w-8 h-8 soft-card grid place-items-center flex-shrink-0" href="shop.html">
+<svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<span class="text-[11px] text-[#8a8a8a]">5</span>
+<span class="flex-1 text-center text-[14px] font-bold">礼品之心优选店</span>
+<span class="w-8 h-8 grid place-items-center soft-card text-[16px] font-bold flex-shrink-0">✕</span>
+</div>
+<div class="flex items-center gap-2 px-3 pb-2">
+<span class="w-7 h-7 soft-card grid place-items-center text-[12px] font-bold flex-shrink-0">✕</span>
+<span class="text-[11px] text-[#4a4a4a]">礼品之心优选店 · 在线客服</span>
+</div>
+</header>
+<!-- 聊天区 -->
+<main class="flex-1 min-h-0 overflow-y-auto main-scroll px-3 py-3" id="chatArea">
+<div class="text-center text-[9px] text-[#8a8a8a] mb-3">22:44</div>
+<div class="flex items-start gap-2 mb-3">
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRURFOUZFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRERENkZFIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0MiIgcj0iMTciIGZpbGw9IiNGMkQzQjYiLz4KICA8cGF0aCBkPSJNMzAgNDFjMC0xMyA4LTIwIDE4LTIwczE4IDcgMTggMjBjLTQtOC0xMC0xMS0xOC0xMXMtMTQgMy0xOCAxMXoiIGZpbGw9IiM0QzFEOTUiLz4KICA8cGF0aCBkPSJNMTggOTBjMi0xOCAxMy0yNyAzMC0yN3MyOCA5IDMwIDI3eiIgZmlsbD0iIzhCNUNGNiIvPgogIDxwYXRoIGQ9Ik00MCA2M2MyIDQgNSA2IDggNnM2LTIgOC02Yy0yLTItNS0zLTgtM3MtNiAxLTggM3oiIGZpbGw9IiNGMkQzQjYiLz4KPC9zdmc+Cg=="/>
+<div class="bubble bg-white px-3 py-2 text-[11px] leading-relaxed max-w-[250px]">您好，欢迎光临礼品之心优选店，请问想了解哪件商品？</div>
+</div>
+<div class="flex items-start justify-end gap-2 mb-3">
+<div class="bubble cs-user-bubble bg-white px-3 py-2 text-[11px] leading-relaxed max-w-[250px]">按摩仪送长辈合适吗？有礼盒包装吗？</div>
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRENGQ0U3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQTdGM0QwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0MiIgcj0iMTciIGZpbGw9IiNGN0UyQzgiLz4KICA8cGF0aCBkPSJNMzEgNDBjMC0xMiA3LTE5IDE3LTE5czE3IDcgMTcgMTljLTMtNy05LTEwLTE3LTEwcy0xNCAzLTE3IDEweiIgZmlsbD0iIzE2NjUzNCIvPgogIDxwYXRoIGQ9Ik0xOCA5MGMyLTE4IDEzLTI3IDMwLTI3czI4IDkgMzAgMjd6IiBmaWxsPSIjMjJDNTVFIi8+CiAgPHBhdGggZD0iTTQwIDYzYzIgNCA1IDYgOCA2czYtMiA4LTZjLTItMi01LTMtOC0zcy02IDEtOCAzeiIgZmlsbD0iI0Y3RTJDOCIvPgo8L3N2Zz4K"/>
+</div>
+<div class="text-center text-[9px] text-[#8a8a8a] my-3">刚刚</div>
+<div class="flex items-start gap-2 mb-3">
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRURFOUZFIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRERENkZFIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0MiIgcj0iMTciIGZpbGw9IiNGMkQzQjYiLz4KICA8cGF0aCBkPSJNMzAgNDFjMC0xMyA4LTIwIDE4LTIwczE4IDcgMTggMjBjLTQtOC0xMC0xMS0xOC0xMXMtMTQgMy0xOCAxMXoiIGZpbGw9IiM0QzFEOTUiLz4KICA8cGF0aCBkPSJNMTggOTBjMi0xOCAxMy0yNyAzMC0yN3MyOCA5IDMwIDI3eiIgZmlsbD0iIzhCNUNGNiIvPgogIDxwYXRoIGQ9Ik00MCA2M2MyIDQgNSA2IDggNnM2LTIgOC02Yy0yLTItNS0zLTgtM3MtNiAxLTggM3oiIGZpbGw9IiNGMkQzQjYiLz4KPC9zdmc+Cg=="/>
+<div class="bubble bg-white px-3 py-2 text-[11px] leading-relaxed max-w-[250px]">合适的，礼盒装含贺卡与手写祝福卡，需要的话下单时备注即可。</div>
+</div>
+</main>
+<!-- 说话转文字：长按话筒时的切换动画，松开即恢复 -->
+<div class="hidden absolute left-3 right-3 bottom-[76px] z-30 hold py-6 text-center text-[14px] font-bold" id="voiceHint">说话转换文字<br/><span class="text-[11px] font-normal">松开 结束</span></div>
+<!-- 表情 / 上传面板 -->
+<div class="hidden absolute left-0 right-0 bottom-[60px] z-20 bg-white border-t-[1.5px] border-[#1b1b1b] px-4 py-3" id="emojiPanel" data-drawer="bottom" data-drawer-self-panel>
+<div class="text-[10px] text-[#8a8a8a] mb-2">表情</div>
+<div class="flex gap-3">
+<button class="soft-card px-3 py-2 text-[12px]" data-emoji="[鲜花]" type="button">[鲜花]</button>
+<button class="soft-card px-3 py-2 text-[12px]" data-emoji="[握手]" type="button">[握手]</button>
+<button class="soft-card px-3 py-2 text-[12px]" data-emoji="[开心]" type="button">[开心]</button>
+</div>
+</div>
+<div class="hidden absolute left-0 right-0 bottom-[60px] z-20 bg-white border-t-[1.5px] border-[#1b1b1b] px-4 py-3" id="morePanel" data-drawer="bottom" data-drawer-self-panel>
+<div class="grid grid-cols-4 gap-3 text-center text-[10px]">
+<button class="flex flex-col items-center gap-1.5" id="albumBtn" type="button"><span class="w-12 h-12 soft-card grid place-items-center text-[18px]">▣</span>相册</button>
+<button class="flex flex-col items-center gap-1.5" id="cameraBtn" type="button"><span class="w-12 h-12 soft-card grid place-items-center text-[18px]">◎</span>拍摄</button>
+<button class="flex flex-col items-center gap-1.5" id="fileBtn" type="button"><span class="w-12 h-12 soft-card grid place-items-center text-[18px]">▤</span>文件</button>
+<button class="flex flex-col items-center gap-1.5" id="shareBtn" type="button"><span class="w-12 h-12 soft-card grid place-items-center text-[18px]">⤴</span>分享</button>
+</div>
+</div>
+<!-- 输入区：横线与聊天区隔开 -->
+<div class="flex-shrink-0 border-t-[1.5px] border-[#1b1b1b] px-3 py-2.5 flex items-center gap-2">
+<button aria-label="切换说话或键盘输入" class="soft-card w-9 h-9 grid place-items-center flex-shrink-0" id="modeBtn" type="button">
+<svg aria-hidden="true" class="text-[17px] ico" id="modeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M8 6v12M12 4v16M16 7v10M20 9v6"/></svg>
+</button>
+<div class="flex-1 min-w-0 soft-card h-9 flex items-center px-3 relative" id="inputWrap">
+<input aria-label="输入消息" class="w-full bg-transparent outline-none text-[12px] placeholder:text-[#9a9a9a]" id="chatInput" placeholder="" type="text"/>
+<button aria-label="按住说话" class="hidden absolute inset-0 grid place-items-center text-[12px] font-bold" id="voiceBtn" type="button">按住 说话</button>
+<button aria-label="按住话筒说话转文字" class="absolute right-2 text-[16px] text-[#4a4a4a]" id="micBtn" type="button">🎤</button>
+</div>
+<button aria-label="表情" class="soft-card w-9 h-9 grid place-items-center flex-shrink-0 text-[17px]" id="emojiBtn" type="button">☺</button>
+<button aria-label="更多功能" class="soft-card w-9 h-9 grid place-items-center flex-shrink-0 text-[17px]" id="plusBtn" type="button">＋</button>
+</div>
+<!-- 分享子窗口 -->
+<div class="hidden absolute inset-0 z-50 bg-[#1b1b1b]/30" id="shareMask" data-drawer="bottom" data-drawer-self-mask>
+<div class="absolute left-0 right-0 bottom-0 bg-white border-t-[1.5px] border-[#1b1b1b] rounded-t-[14px] px-4 pt-4 pb-6">
+<div class="relative text-center text-[14px] font-bold">分享到</div>
+<button aria-label="关闭分享" class="absolute right-4 top-3 w-7 h-7 soft-card grid place-items-center" id="shareClose" type="button">
+<svg aria-hidden="true" class="text-[14px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<div class="mt-5 flex justify-between text-center text-[9px] text-[#4a4a4a]">
+<div class="flex flex-col items-center gap-2"><span class="w-12 h-12 rounded-full bg-[#1b1b1b] text-white grid place-items-center text-[11px]">微</span>微信好友</div>
+<div class="flex flex-col items-center gap-2"><span class="w-12 h-12 rounded-full bg-[#1b1b1b] text-white grid place-items-center text-[11px]">Q</span>QQ好友</div>
+<div class="flex flex-col items-center gap-2"><span class="w-12 h-12 rounded-full bg-[#1b1b1b] text-white grid place-items-center text-[11px]">圈</span>朋友圈</div>
+<div class="flex flex-col items-center gap-2"><span class="w-12 h-12 rounded-full bg-[#1b1b1b] text-white grid place-items-center text-[11px]">空</span>QQ空间</div>
+<div class="flex flex-col items-center gap-2"><span class="w-12 h-12 rounded-full bg-[#1b1b1b] text-white grid place-items-center text-[11px]">博</span>新浪微博</div>
+<div class="flex flex-col items-center gap-2"><span class="w-12 h-12 rounded-full soft-card grid place-items-center text-[13px]">⛓</span>复制链接</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    var chatInput = document.getElementById('chatInput');
+    var voiceBtn = document.getElementById('voiceBtn');
+    var micBtn = document.getElementById('micBtn');
+    var voiceHint = document.getElementById('voiceHint');
+    var modeBtn = document.getElementById('modeBtn');
+    var modeIcon = document.getElementById('modeIcon');
+    var emojiPanel = document.getElementById('emojiPanel');
+    var morePanel = document.getElementById('morePanel');
+    var shareMask = document.getElementById('shareMask');
+    var voiceMode = false;
+    var holdTimer = null;
+
+    function closePanels() { emojiPanel.classList.add('hidden'); morePanel.classList.add('hidden'); }
+    function setMode(voice) {
+      voiceMode = voice;
+      chatInput.classList.toggle('hidden', voice);
+      micBtn.classList.toggle('hidden', voice);
+      voiceBtn.classList.toggle('hidden', !voice);
+      modeIcon.innerHTML = voice
+        ? '<rect x="4" y="6" width="16" height="12" rx="1"/><path d="M8 9h8M8 12h8M8 15h5"/>'
+        : '<path d="M4 9v6M8 6v12M12 4v16M16 7v10M20 9v6"/>';
+      closePanels();
+    }
+    modeBtn.addEventListener('click', function () { setMode(!voiceMode); });
+
+    // 长按话筒：仅显示切换动画，松开即恢复
+    function startHold(e) {
+      if (e.type === 'mousedown') e.preventDefault();
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () { voiceHint.classList.remove('hidden'); }, 350);
+    }
+    function endHold() { clearTimeout(holdTimer); voiceHint.classList.add('hidden'); }
+    micBtn.addEventListener('mousedown', startHold);
+    micBtn.addEventListener('touchstart', startHold, { passive:true });
+    ['mouseup','mouseleave','touchend','touchcancel'].forEach(function (evt) { micBtn.addEventListener(evt, endHold); });
+    document.addEventListener('mouseup', endHold);
+
+    document.getElementById('emojiBtn').addEventListener('click', function () {
+      var open = emojiPanel.classList.contains('hidden');
+      closePanels();
+      if (open) emojiPanel.classList.remove('hidden');
+    });
+    emojiPanel.querySelectorAll('[data-emoji]').forEach(function (btn) {
+      btn.addEventListener('click', function () { chatInput.value += btn.getAttribute('data-emoji'); chatInput.focus(); });
+    });
+    document.getElementById('plusBtn').addEventListener('click', function () {
+      var open = morePanel.classList.contains('hidden');
+      closePanels();
+      if (open) morePanel.classList.remove('hidden');
+    });
+    ['albumBtn','cameraBtn','fileBtn'].forEach(function (id) {
+      document.getElementById(id).addEventListener('click', function () { closePanels(); });
+    });
+    document.getElementById('shareBtn').addEventListener('click', function () {
+      closePanels();
+      shareMask.classList.remove('hidden');
+    });
+    document.getElementById('shareClose').addEventListener('click', function () { shareMask.classList.add('hidden'); });
+    shareMask.addEventListener('click', function (e) { if (e.target === shareMask) shareMask.classList.add('hidden'); });
+    document.getElementById('chatArea').addEventListener('click', closePanels);
+
+    chatInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (chatInput.value.trim()) {
+          var row = document.createElement('div');
+          row.className = 'flex items-start justify-end gap-2 mb-3';
+          row.innerHTML = '<div class="bubble cs-user-bubble bg-white px-3 py-2 text-[11px] leading-relaxed max-w-[250px]"></div><img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRENGQ0U3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQTdGM0QwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0MiIgcj0iMTciIGZpbGw9IiNGN0UyQzgiLz4KICA8cGF0aCBkPSJNMzEgNDBjMC0xMiA3LTE5IDE3LTE5czE3IDcgMTcgMTljLTMtNy05LTEwLTE3LTEwcy0xNCAzLTE3IDEweiIgZmlsbD0iIzE2NjUzNCIvPgogIDxwYXRoIGQ9Ik0xOCA5MGMyLTE4IDEzLTI3IDMwLTI3czI4IDkgMzAgMjd6IiBmaWxsPSIjMjJDNTVFIi8+CiAgPHBhdGggZD0iTTQwIDYzYzIgNCA1IDYgOCA2czYtMiA4LTZjLTItMi01LTMtOC0zcy02IDEtOCAzeiIgZmlsbD0iI0Y3RTJDOCIvPgo8L3N2Zz4K"/>';
+          row.querySelector('div').textContent = chatInput.value.trim();
+          document.getElementById('chatArea').appendChild(row);
+          chatInput.value = '';
+        }
+      }
+    });
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

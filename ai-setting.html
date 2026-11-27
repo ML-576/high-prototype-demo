@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 智能选礼 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { width:100%; height:100%; overflow:hidden; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  .tag-btn { transition: none; }
+  .sheet { box-shadow: none; }
+  .card { border: 2px solid var(--ink); }
+  .budget-input { border: 2px solid var(--ink); background: var(--card); outline: none; }
+  /* 手机端形态：隐藏 number 输入框自带的上下增减箭头，点击后自行输入数字 */
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回礼品池" class="w-8 h-8 soft-card grid place-items-center" href="home.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="text-[14px] font-bold">AI 智能选礼</h1>
+<span class="w-8 h-8"></span>
+</header>
+<!-- 主体内容，唯一滚动区 -->
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-3 pt-3 pb-5">
+<!-- 分区二：送给谁（整块可点的下拉方框） -->
+<section class="card px-3 py-3">
+<h2 class="text-[14px] font-bold">选择送给谁（单选）</h2>
+<div class="mt-3" id="receiverSelect">
+<button aria-controls="receiverList" aria-expanded="false" class="w-full h-11 border-2 border-[#1b1b1b] bg-white px-3 flex items-center justify-between text-left" id="receiverToggle" type="button">
+<span class="text-[16px]" id="receiverLabel">---</span>
+<span class="text-[12px] leading-none" id="receiverArrow">▼</span>
+</button>
+<div class="border-2 border-[#1b1b1b] border-t-0 bg-white" hidden="" id="receiverList">
+<button class="receiver-item bg-[#1b1b1b] text-white block w-full text-left px-3 py-2.5 text-[13px] border-b  border-[#d8d8d5]" data-name="---" type="button">--- 不指定 ---</button>
+<button class="receiver-item block w-full text-left px-3 py-2.5 text-[13px] border-b  border-[#d8d8d5]" data-name="妈妈" type="button">妈妈</button>
+<button class="receiver-item block w-full text-left px-3 py-2.5 text-[13px] border-b  border-[#d8d8d5]" data-name="老爸" type="button">老爸</button>
+<button class="receiver-item block w-full text-left px-3 py-2.5 text-[13px] border-b  border-[#d8d8d5]" data-name="女朋友" type="button">女朋友</button>
+<button class="receiver-item block w-full text-left px-3 py-2.5 text-[13px] border-b  border-[#d8d8d5]" data-name="王经理" type="button">王经理</button>
+<button class="receiver-item block w-full text-left px-3 py-2.5 text-[13px]" data-name="大学室友 阿哲" type="button">大学室友 阿哲</button>
+</div>
+</div>
+</section>
+</main>
+<!-- 底部：自然语言需求输入框 + 生成推荐 -->
+<div class="flex-shrink-0 border-t-2 border-[#1b1b1b] px-3 py-3 bg-white">
+<input class="block w-full h-10 border-2 border-[#1b1b1b] bg-white px-3 text-[13px] outline-none" id="chatInput" placeholder="在此处描述想要礼物的要求" type="text"/>
+<button class="block w-full mt-2.5 py-3 text-center bg-[#1b1b1b] text-white text-[16px] font-bold" id="generateBtn" type="button">生成推荐</button>
+</div>
+</div>
+<script>
+    // 多选标签：黑白两态切换
+    document.querySelectorAll('[data-tag]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = btn.classList.contains('bg-[#1b1b1b]');
+        btn.classList.toggle('bg-[#1b1b1b]', !on);
+        btn.classList.toggle('text-white', !on);
+        btn.classList.toggle('bg-white', on);
+      });
+    });
+
+    // 联系人下拉：整个方框可点，▼ / ▲ 随展开状态切换，列表为全部关系人
+    var toggleBtn = document.getElementById('receiverToggle');
+    var list = document.getElementById('receiverList');
+    var label = document.getElementById('receiverLabel');
+    var arrow = document.getElementById('receiverArrow');
+    var items = document.querySelectorAll('.receiver-item');
+
+    function setOpen(open) {
+      list.hidden = !open;
+      arrow.textContent = open ? '▲' : '▼';
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      setOpen(list.hidden);
+    });
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        items.forEach(function (i) {
+          i.classList.remove('bg-[#1b1b1b]', 'text-white');
+        });
+        item.classList.add('bg-[#1b1b1b]', 'text-white');
+        label.textContent = item.getAttribute('data-name');
+        setOpen(false);
+      });
+    });
+
+    // 自然语言需求：直接带入「生成推荐」
+    var chatInput = document.getElementById('chatInput');
+
+    document.getElementById('generateBtn').addEventListener('click', function () {
+      var selected = Array.prototype.slice.call(document.querySelectorAll('[data-tag]')).filter(function (btn) { return btn.classList.contains('bg-[#1b1b1b]'); }).map(function (btn) { return btn.getAttribute('data-tag'); });
+      var receiver = label.textContent === '---' ? '' : label.textContent;
+      var min = '0';
+      var max = '9999';
+      var need = chatInput.value.trim();
+      location.href = 'ai-result.html?tags=' + encodeURIComponent(selected.join(',')) + '&receiver=' + encodeURIComponent(receiver) + '&min=' + encodeURIComponent(min) + '&max=' + encodeURIComponent(max) + '&need=' + encodeURIComponent(need);
+    });
+  </script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

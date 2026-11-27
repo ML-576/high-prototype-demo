@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>举报店铺 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color:transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body>
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center px-3 py-3 border-b-[1.5px] border-[#1b1b1b]">
+<a aria-label="返回店铺" class="w-8 h-8 soft-card grid place-items-center flex-shrink-0" href="shop.html">
+<svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="flex-1 text-center  text-[20px] font-bold">举报</h1>
+<button class="soft-card px-3 py-[5px] text-[11px]" id="sendBtn" type="button">发送</button>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto main-scroll px-4 pt-4 pb-5">
+<textarea aria-label="举报正文" class="card w-full h-[400px] p-3 text-[12px] leading-relaxed outline-none resize-none placeholder:text-[#9a9a9a]" id="reportText" placeholder="正文"></textarea>
+<div class="soft-card mt-3 px-3 py-2.5 flex items-center justify-between text-[11px] text-[#8a8a8a]">
+<span>上传图片</span><span class="soft-card w-7 h-7 grid place-items-center text-[14px] text-[#b9b9b6]">＋</span>
+</div>
+<div class="soft-card mt-3 px-3 py-2.5 text-[11px] text-[#8a8a8a] leading-relaxed">
+<div>网址：shop.example.com/store/10086</div>
+<div class="mt-1">（商店地址）</div>
+</div>
+</main>
+<!-- 发送后的中央弹窗 -->
+<div class="hidden absolute inset-0 z-40 bg-[#1b1b1b]/30 grid place-items-center" id="thanksMask" data-drawer="bottom" data-drawer-self-mask>
+<div class="w-[280px] bg-white border-[1.5px] border-[#1b1b1b] px-6 py-7 text-center">
+<div class=" text-[22px] font-bold">感谢反馈</div>
+<div class="text-[11px] text-[#8a8a8a] mt-2">我们会尽快核实处理</div>
+<a class="block mt-5 text-[11px] underline decoration-dashed" href="shop.html" id="backHome">返回首页（<span id="countdown">5</span>s）</a>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    var mask = document.getElementById('thanksMask');
+    var count = document.getElementById('countdown');
+    var timer = null;
+    document.getElementById('sendBtn').addEventListener('click', function () {
+      mask.classList.remove('hidden');
+      var n = 5;
+      count.textContent = n;
+      clearInterval(timer);
+      timer = setInterval(function () {
+        n -= 1;
+        count.textContent = n > 0 ? n : 0;
+        if (n <= 0) { clearInterval(timer); location.href = 'shop.html'; }
+      }, 1000);
+    });
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

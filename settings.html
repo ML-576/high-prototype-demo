@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设置 - 礼品之心</title>
+<link rel="stylesheet" href="prototype.css">
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .main-scroll { scrollbar-width: none; }
+  .main-scroll::-webkit-scrollbar { display: none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="settings-page">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border">
+<header class="flex-shrink-0 flex items-center px-3 py-3 border-b border-[#d5d5d3]">
+<a aria-label="返回" class="soft-card w-8 h-8 grid place-items-center flex-shrink-0" href="mine.html">
+<svg aria-hidden="true" class="ico text-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="flex-1 text-center text-[18px] font-bold">设置</h1>
+<span class="w-8 h-8 flex-shrink-0"></span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto main-scroll px-4 pt-4 pb-6">
+<div class="card p-4">
+<div class="text-[12px] font-bold text-[#1F2937] mb-3">外观</div>
+<label class="flex items-center justify-between py-2 text-[14px]">
+<span>深色模式<span class="block text-[12px] text-[#6B7280] mt-0.5">跟随系统或手动切换，设置自动保存</span></span>
+<span class="hifi-switch"><input type="checkbox" data-theme-switch aria-label="深色模式"><span class="hifi-switch-track"></span></span>
+</label>
+</div>
+<div class="card p-4 mt-4">
+<div class="text-[12px] font-bold text-[#1F2937] mb-3">账号与安全</div>
+<a class="flex items-center justify-between py-2.5 text-[14px]" href="Account_info.html"><span>账号信息</span><span class="text-[12px] text-[#6B7280]">修改 ›</span></a>
+<a class="flex items-center justify-between py-2.5 text-[14px] border-t border-[#E5E7EB]" href="Payment_method.html"><span>支付方式</span><span class="text-[12px] text-[#6B7280]">管理 ›</span></a>
+</div>
+<div class="card p-4 mt-4">
+<div class="text-[12px] font-bold text-[#1F2937] mb-3">通用</div>
+<a class="flex items-center justify-between py-2.5 text-[14px]" href="Receiving_address.html"><span>默认收货地址</span><span class="text-[12px] text-[#6B7280]">查看 ›</span></a>
+<a class="flex items-center justify-between py-2.5 text-[14px] border-t border-[#E5E7EB]" href="messages.html"><span>消息通知</span><span class="text-[12px] text-[#6B7280]">3 条 ›</span></a>
+<a class="flex items-center justify-between py-2.5 text-[14px] border-t border-[#E5E7EB]" href="About_us.html"><span>关于我们</span><span class="text-[12px] text-[#6B7280]">查看 ›</span></a>
+</div>
+</main>
+</div>
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

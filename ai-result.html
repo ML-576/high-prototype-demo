@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 推荐结果 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .media-photo { background:var(--card); border:1.3px solid var(--ink-2); border-radius:4px 6px 4px 5px/5px 4px 6px 4px; position:relative; overflow:hidden; }
+  .media-photo::before, .media-photo::after { content:""; position:absolute; left:0; right:0; top:50%; height:1.2px; background:var(--ink-3); transform-origin:center; }
+  .media-photo::before { transform:rotate(26deg); }
+  .media-photo::after { transform:rotate(-26deg); }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回 AI 设置" class="w-8 h-8 soft-card grid place-items-center" href="ai-setting.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="text-[14px] font-bold">AI 推荐结果</h1>
+<span class="w-8 h-8"></span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-5">
+<!-- 分析区 -->
+<section class="surface-card p-3">
+<div class="flex items-center gap-2">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4 9a3 3 0 0 0 .6 4.8A3 3 0 0 0 7 20a3 3 0 0 0 5-1.5"/><path d="M12 6a3 3 0 0 1 5.6-1.4A3 3 0 0 1 20 9a3 3 0 0 1-.6 4.8A3 3 0 0 1 17 20a3 3 0 0 1-5-1.5"/><path d="M12 4v14"/></svg>
+<h2 class="text-[12px] font-bold">AI 分析依据</h2>
+<span class="ml-auto text-[9px] text-[#8a8a8a]">基于 3 条记录</span>
+</div>
+<div class="mt-2.5">
+<div class="text-[10px] text-[#8a8a8a]">偏好画像</div>
+<div class="text-[12px] font-bold mt-1" id="analysisText">妈妈的偏好</div>
+<div class="mt-1.5 flex flex-wrap gap-1.5">
+<span class="soft-card px-2 py-[2px] text-[10px]">实用</span>
+<span class="soft-card px-2 py-[2px] text-[10px]">健康</span>
+<span class="soft-card px-2 py-[2px] text-[10px]">不喜欢花哨</span>
+</div>
+</div>
+<div class="mt-2.5 tape pt-2.5">
+<div class="text-[10px] text-[#8a8a8a]">历史送礼</div>
+<div class="text-[12px] mt-1 leading-relaxed">上个月送过围巾；去年生日送过保健品，反馈「实用但可以更新鲜一些」。</div>
+</div>
+<div class="mt-2.5 tape pt-2.5">
+<div class="text-[10px] text-[#8a8a8a]">距离生日</div>
+<div class="text-[12px] font-bold mt-1">还有 15 天 · 建议本周内下单</div>
+</div>
+</section>
+<!-- 推荐区 -->
+<div class="flex items-center justify-between mt-4 mb-2">
+<h2 class=" text-[18px] font-bold">为你推荐</h2>
+<span class="text-[10px] text-[#8a8a8a]">共 3 件 · 匹配度排序</span>
+</div>
+<div class="flex flex-col gap-3">
+<a class="reco-card card flex gap-3 p-2.5 block" data-price="399" data-tags="健康,实用,养生" href="gift-detail.html">
+<div class="media-photo w-[86px] h-[86px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-[12px] font-bold leading-tight">颈椎按摩仪 · 温热款</h3>
+<span class="card px-1.5 py-[1px] text-[9px] flex-shrink-0">96% 匹配</span>
+</div>
+<div class="text-[13px] font-bold mt-1">¥ 399</div>
+<p class="text-[10px] text-[#6f6f6f] mt-1 leading-relaxed">匹配理由占位：妈妈常提肩颈酸，健康 + 实用标签命中，价格在预算内。</p>
+<div class="mt-1.5 flex gap-1.5">
+<span class="soft-card px-1.5 py-[1px] text-[9px]">健康</span>
+<span class="soft-card px-1.5 py-[1px] text-[9px]">实用</span>
+</div>
+</div>
+</a>
+<a class="reco-card card flex gap-3 p-2.5 block" data-price="486" data-tags="实用,礼盒,节庆" href="gift-detail.html">
+<div class="media-photo w-[86px] h-[86px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-[12px] font-bold leading-tight">手工陶瓷茶具 6 件套</h3>
+<span class="card px-1.5 py-[1px] text-[9px] flex-shrink-0">89% 匹配</span>
+</div>
+<div class="text-[13px] font-bold mt-1">¥ 486</div>
+<p class="text-[10px] text-[#6f6f6f] mt-1 leading-relaxed">匹配理由占位：日常喝茶习惯，避免与上次围巾重复，节日感更强。</p>
+<div class="mt-1.5 flex gap-1.5">
+<span class="soft-card px-1.5 py-[1px] text-[9px]">实用</span>
+<span class="soft-card px-1.5 py-[1px] text-[9px]">礼盒</span>
+</div>
+</div>
+</a>
+<a class="reco-card card flex gap-3 p-2.5 block" data-price="329" data-tags="健康,养生,生日" href="gift-detail.html">
+<div class="media-photo w-[86px] h-[86px] flex-shrink-0"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-[12px] font-bold leading-tight">足浴盆 · 恒温按摩</h3>
+<span class="card px-1.5 py-[1px] text-[9px] flex-shrink-0">82% 匹配</span>
+</div>
+<div class="text-[13px] font-bold mt-1">¥ 329</div>
+<p class="text-[10px] text-[#6f6f6f] mt-1 leading-relaxed">匹配理由占位：健康诉求明确，预算友好，但体量偏大需提前确认摆放位置。</p>
+<div class="mt-1.5 flex gap-1.5">
+<span class="soft-card px-1.5 py-[1px] text-[9px]">健康</span>
+<span class="soft-card px-1.5 py-[1px] text-[9px]">500 元内</span>
+</div>
+</div>
+</a>
+</div>
+<a class="soft-card mt-4 block py-2.5 text-center text-[11px]" href="ai-setting.html">调整偏好，重新生成</a>
+<p class="text-[9px] text-[#8a8a8a] text-center mt-2">当前为前端模拟推荐；真实模型、商品库召回和个性化排序需后端接入。</p>
+</main>
+</div>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var tags = (params.get('tags') || '').split(',').filter(Boolean);
+    var receiver = params.get('receiver') || '未指定对象';
+    var need = params.get('need') || '';
+    var min = Number(params.get('min') || 0);
+    var max = Number(params.get('max') || 9999);
+    var keywordTags = (need.match(/健康|实用|浪漫|高颜值|礼盒|养生|保暖|生日|节庆|乔迁/g) || []);
+    var wanted = tags.concat(keywordTags);
+    document.getElementById('analysisText').textContent = receiver + ' · ' + (wanted.length ? wanted.join('、') : '综合偏好');
+    document.querySelectorAll('.reco-card').forEach(function (card) {
+      var price = Number(card.getAttribute('data-price') || 0);
+      var cardTags = card.getAttribute('data-tags') || '';
+      var tagMatch = !wanted.length || wanted.some(function (tag) { return cardTags.indexOf(tag) > -1; });
+      card.classList.toggle('hidden', !(price >= min && price <= max && tagMatch));
+    });
+    if (!document.querySelector('.reco-card:not(.hidden)')) {
+      document.querySelectorAll('.reco-card').forEach(function (card) { card.classList.remove('hidden'); });
+    }
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

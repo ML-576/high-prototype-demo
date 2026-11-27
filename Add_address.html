@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>新增收货地址 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color:transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .field { width:100%; border:1.3px solid var(--ink-3); border-radius:8px 10px 8px 9px/10px 8px 9px 8px; padding:9px 10px; font-size:12px; outline:none; background:var(--card); }
+  .field::placeholder { color:var(--muted); }
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body>
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center px-3 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回收货地址" class="w-8 h-8 soft-card grid place-items-center flex-shrink-0" href="Receiving_address.html">
+<svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="flex-1 text-center text-[14px] font-bold">新增收货地址</h1>
+<span class="w-8 h-8 flex-shrink-0"></span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto main-scroll px-4 pt-4 pb-5">
+<div class="card p-3">
+<!-- 地址：手动输入，不使用识别 -->
+<div>
+<label class="text-[11px] font-bold block mb-1.5" for="addressInput">地址</label>
+<input class="field" id="addressInput" placeholder="请手动输入收货地址" type="text"/>
+</div>
+<div class="mt-4">
+<label class="text-[11px] font-bold block mb-1.5" for="doorInput">门牌号</label>
+<input class="field" id="doorInput" placeholder="楼栋 / 单元 / 门牌号" type="text"/>
+</div>
+<div class="mt-4">
+<label class="text-[11px] font-bold block mb-1.5" for="nameInput">收货人</label>
+<input class="field" id="nameInput" placeholder="请填写收货人姓名" type="text"/>
+</div>
+<div class="mt-4">
+<label class="text-[11px] font-bold block mb-1.5" for="phoneInput">手机号</label>
+<div class="flex items-center gap-2">
+<span class="text-[12px] whitespace-nowrap">+86 ⌄</span>
+<input class="field" id="phoneInput" placeholder="请填写收货人手机号" type="text"/>
+</div>
+</div>
+</div>
+<div class="card mt-4 p-3">
+<div class="flex items-center justify-between">
+<div>
+<div class="text-[11px] font-bold">设为购物默认地址</div>
+<div class="text-[9px] text-[#8a8a8a] mt-1">仅用于当前订单</div>
+</div>
+<input aria-label="设为默认地址" class="w-4 h-4 accent-[#1b1b1b]" type="checkbox"/>
+</div>
+</div>
+<div class="card mt-4 p-3">
+<div class="text-[11px] font-bold">地址标签</div>
+<div class="mt-2 flex flex-wrap gap-2">
+<button class="label-chip soft-card px-3 py-[6px] text-[11px]" type="button">学校</button>
+<button class="label-chip soft-card px-3 py-[6px] text-[11px]" type="button">家</button>
+<button class="label-chip soft-card px-3 py-[6px] text-[11px]" type="button">公司</button>
+<button class="label-chip soft-card px-3 py-[6px] text-[11px]" type="button">自定义</button>
+</div>
+</div>
+</main>
+<div class="flex-shrink-0 px-4 py-3">
+<button class="card block w-full py-3 text-center bg-[#1b1b1b] text-white text-[13px] font-bold" id="confirmBtn" type="button" data-confirm="address">确认</button>
+</div>
+</div>
+<script>
+  (function () {
+    document.querySelectorAll('.label-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.label-chip').forEach(function (b) { b.style.background = ''; b.style.color = ''; });
+        btn.style.background = 'var(--primary)';
+        btn.style.color = 'var(--card)';
+      });
+    });
+    document.getElementById('confirmBtn').addEventListener('click', function () { location.href = 'Receiving_address.html'; });
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

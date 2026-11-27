@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>账号信息 - 礼品之心</title>
+<link rel="stylesheet" href="prototype.css">
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .main-scroll { scrollbar-width: none; }
+  .main-scroll::-webkit-scrollbar { display: none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body>
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border">
+<header class="flex-shrink-0 flex items-center px-3 py-3 border-b border-[#d5d5d3]">
+<a aria-label="返回" class="soft-card w-8 h-8 grid place-items-center flex-shrink-0" href="mine.html">
+<svg aria-hidden="true" class="ico text-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="flex-1 text-center text-[18px] font-bold">账号信息</h1>
+<span class="w-8 h-8 flex-shrink-0"></span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto main-scroll px-4 pt-4 pb-6">
+<div class="card p-4">
+<div class="flex items-center gap-3 mb-4">
+<img alt="用户头像" class="avatar-img w-14 h-14 flex-shrink-0" src="avatar-1.svg"/>
+<div><div class="text-[16px] font-bold">张三</div><div class="text-[12px] text-[#6B7280] mt-1">普通用户 · 送礼新手</div></div>
+</div>
+<label class="block text-[12px] font-bold mb-1.5" for="nick">昵称</label>
+<input class="field soft-card w-full px-3 py-2.5 text-[14px] outline-none mb-4" id="nick" value="张三">
+<label class="block text-[12px] font-bold mb-1.5" for="phone">手机号</label>
+<input class="field soft-card w-full px-3 py-2.5 text-[14px] outline-none mb-4" id="phone" value="138 **** 7106">
+<label class="block text-[12px] font-bold mb-1.5" for="bio">个人签名</label>
+<input class="field soft-card w-full px-3 py-2.5 text-[14px] outline-none" id="bio" placeholder="写一句关于自己的介绍">
+</div>
+<div class="surface-card mt-4 p-3 text-[12px] text-[#6B7280] leading-relaxed">账号信息仅用于送礼提醒与客服沟通，修改前会再次确认。</div>
+</main>
+<div class="flex-shrink-0 px-4 py-3 border-t border-[#E5E7EB]">
+<button class="w-full py-3 rounded-[8px] text-white text-[14px] font-bold" style="background:#22C55E" id="accountSave" data-confirm="account" type="button">保存修改</button>
+</div>
+<script>document.getElementById('accountSave').addEventListener('click', function () { location.href = 'mine.html'; });</script>
+</div>
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

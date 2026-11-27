@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>我的关系 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .scroll-x { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .scroll-x::-webkit-scrollbar { display:none; }
+  .main-scroll { scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  /* 微信式右侧字母索引：只在「按名称排序」时出现；A-Z 可点击定位，# 仅作展示不关联 */
+  .alpha-index { position:absolute; right:0; top:0; bottom:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:9px; line-height:1; color:var(--ink-3); }
+  .alpha-index span[data-letter] { cursor:pointer; padding:1px 3px; }
+  .alpha-index span[data-letter]:hover { color:var(--ink); font-weight:bold; }
+  .alpha-hash { cursor:default; opacity:.55; padding:1px 3px; }
+  /* 关系类型编辑态：可删类型右上角出现「圆圈内 ×」，仅编辑态显示；亲人 / 朋友 为内置类型，不生成删除钮 */
+  .cat-del { position:absolute; right:-6px; top:-7px; width:15px; height:15px; border:1.3px solid var(--ink); border-radius:50%; background:var(--card); display:none; place-items:center; font-size:11px; line-height:1; color:var(--ink); z-index:2; }
+  .editing .cat-del { display:grid; }
+  .cat-add-entry { display:none; }
+  .editing .cat-add-entry { display:inline-block; }
+  .editing #catRow { padding-top:9px; }
+  /* 重要日子轮播：左右三角与水平手势 */
+  .hero-arrow { cursor:pointer; user-select:none; }
+  #heroCard { touch-action:pan-y; user-select:none; }
+  /* 分类按钮：未选中只显示文字，选中为绿色底 */
+  #catRow [data-cat] { background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--text-2) !important; border-radius:8px; transition:background .25s var(--ease), color .25s var(--ease); }
+  #catRow [data-cat].cat-on { background:var(--primary) !important; color:#fff !important; }
+  /* 次级标签只显示文字，不做悬浮与半透明填充 */
+  .rel-tag { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 2px !important; color:var(--text-2); font-size:12px; }
+  .rel-tag.cat-tag { color:var(--primary-dark); font-weight:700; }
+  .relation-card:hover, .relation-card-link:hover, .relation-card .soft-card:hover { transform:none !important; box-shadow:none !important; background:transparent !important; }
+  /* 排序切换：透明文字 + 底部阴影线 */
+  #sortToggle { background:transparent !important; border:0 !important; box-shadow:0 2px 0 -1px var(--border) !important; color:var(--text-2) !important; padding:0 0 2px !important; }
+  #sortToggle:hover { box-shadow:0 2px 0 -1px var(--primary) !important; transform:none !important; }
+  /* 重要日子：左右滑动入场 + 上下折叠动画 */
+  .hero-shell { max-height:260px; overflow:hidden; opacity:1; transform:translateY(0); transition:max-height .3s var(--ease), opacity .25s var(--ease), transform .25s var(--ease); }
+  .hero-shell.is-collapsed { max-height:0; opacity:0; transform:translateY(-12px); }
+  .hero-in-right { animation:heroInRight .28s var(--ease-enter); }
+  .hero-in-left { animation:heroInLeft .28s var(--ease-enter); }
+  @keyframes heroInRight { from { opacity:.35; transform:translateX(18px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes heroInLeft { from { opacity:.35; transform:translateX(-18px); } to { opacity:1; transform:translateX(0); } }
+  /* 字母索引紧凑排布，A-Z-# 在重要日子展开时也能完整显示 */
+  .alpha-index { gap:0 !important; line-height:1 !important; font-size:9px !important; max-height:100%; overflow-y:auto; padding:2px 1px; border-radius:8px; scrollbar-width:none; }
+  .alpha-index span { padding-top:0 !important; padding-bottom:0 !important; }
+  .alpha-index::-webkit-scrollbar { display:none; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 px-4 pt-4 pb-3 border-b  border-[#b9b9b6]">
+<div class="flex items-center justify-between">
+<div>
+<h1 class=" text-[22px] font-bold leading-none">我的关系</h1>
+</div>
+<a aria-label="添加关系人" class="w-8 h-8 card grid place-items-center" href="relation-add.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+</a>
+</div>
+<!-- 分类筛选：全部 | 亲人 朋友 同事；类型超宽可左右滑动，最右侧「编辑」固定在滚动区之外 -->
+<div class="mt-3 flex items-start gap-2" id="typeBar">
+<div class="flex-1 min-w-0 scroll-x" id="catScroller">
+<div class="flex items-center gap-2 w-max pb-1" id="catRow">
+<button class="cat-on px-3 py-[5px] text-[11px] whitespace-nowrap" data-cat="all" type="button">全部</button>
+<span class="text-[12px] text-[#8a8a8a]">|</span>
+<button class="relative soft-card px-3 py-[5px] text-[11px] whitespace-nowrap" data-cat="亲人" type="button">亲人</button>
+<button class="relative soft-card px-3 py-[5px] text-[11px] whitespace-nowrap" data-cat="朋友" type="button">朋友</button>
+<button class="relative soft-card px-3 py-[5px] text-[11px] whitespace-nowrap" data-cat="同事" type="button">同事<span class="cat-del" data-del="同事" title="删除关系类型：同事">×</span></button>
+<button class="cat-add-entry surface-card px-2 py-[5px] text-[10px] whitespace-nowrap" id="catAddEntry" type="button">+ 新增类型</button>
+</div>
+</div>
+<button aria-label="编辑关系类型" class="card px-2.5 py-[3px] text-[10px] leading-[14px] whitespace-nowrap flex-shrink-0" id="editTypeBtn" title="编辑关系类型（可删除 / 新增）" type="button">编辑</button>
+</div>
+<!-- 编辑态内新增关系类型的形式输入行（点「+ 新增类型」才展开） -->
+<div class="mt-2 items-center gap-2" id="typeInputRow" style="display:none;">
+<input class="flex-1 min-w-0 h-8 border-[1.3px] border-[#8a8a8a] px-2 text-[11px] outline-none" id="newTypeInput" maxlength="6" placeholder="新关系类型名称" type="text"/>
+<button class="card px-2.5 py-[5px] text-[11px] whitespace-nowrap" id="typeConfirm" type="button">添加</button>
+<button class="soft-card px-2.5 py-[5px] text-[11px] whitespace-nowrap" id="typeCancel" type="button">取消</button>
+</div>
+</header>
+<!-- 上半部分固定不动；只有「全部关系人」列表单独上下滑动 -->
+<main class="flex-1 min-h-0 flex flex-col overflow-hidden px-4 pt-3">
+<!-- 重要日子轮播卡：13 位关系人按重要日期循环，左右三角 / 左右滑动切换；卡片下方箭头可收起腾出列表空间 -->
+<div class="flex-shrink-0">
+<div class="hero-shell" id="heroShell">
+<div class="flex items-center gap-1" id="heroBody">
+<button aria-label="上一位（日期更近）" class="hero-arrow w-5 h-9 soft-card grid place-items-center flex-shrink-0 text-[10px]" id="heroPrev" title="上一位（日期更近）" type="button">◀</button>
+<a class="card block p-3 bg-white flex-1 min-w-0" href="relation-detail.html" id="heroCard">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="text-[10px] text-[#8a8a8a]">最近的重要日子 <span id="heroPos">· 1/13</span></div>
+<h2 class=" text-[20px] font-bold mt-0.5 whitespace-nowrap" id="heroTitle"><span id="heroName">妈妈</span> <span id="heroOccasion">生日</span></h2>
+</div>
+<div class="card px-2 py-1 text-center flex-shrink-0">
+<div class="text-[9px] text-[#4a4a4a]">倒计时</div>
+<div class="text-[14px] font-bold leading-tight" id="heroCountdown">还有 15 天</div>
+</div>
+</div>
+<div class="tape mt-2.5 pt-2.5 text-[10px] text-[#4a4a4a] leading-relaxed" id="heroPlan">建议购买日：11月1日 | 包装日：11月5日</div>
+<div class="mt-2 flex items-center gap-2">
+<span class="rel-tag">礼物已推荐 2 件</span>
+<span class="ml-auto text-[10px]">查看档案 ›</span>
+</div>
+</a>
+<button aria-label="下一位（日期更远）" class="hero-arrow w-5 h-9 soft-card grid place-items-center flex-shrink-0 text-[10px]" id="heroNext" title="下一位（日期更远）" type="button">▶</button>
+</div>
+</div>
+<div class="flex justify-center mt-1">
+<button aria-label="收起重要日子" class="w-12 h-5 soft-card grid place-items-center text-[10px]" id="heroToggle" title="收起重要日子" type="button">▲</button>
+</div>
+</div>
+<!-- 全部关系人：独立一栏，栏头与搜索栏固定 -->
+<div class="flex-shrink-0 flex items-center justify-between gap-2 mt-4 mb-2 pb-2 border-b  border-[#d8d8d5]">
+<h2 class="text-[12px] font-bold whitespace-nowrap"><span id="listTitlePrefix">全部关系人</span> · <span id="relationCount">13</span> 位</h2>
+<button class="text-[10px] text-[#8a8a8a] whitespace-nowrap" id="sortToggle" type="button">按临近日排序</button>
+</div>
+<div class="flex-shrink-0 flex items-center gap-2 mb-2">
+<div class="flex-1 soft-card h-9 flex items-center px-3 gap-2">
+<svg aria-hidden="true" class="text-[#8a8a8a] text-[15px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+<input class="flex-1 min-w-0 bg-transparent outline-none text-[12px]" id="relationSearch" placeholder="搜索关系人名称" type="text"/>
+</div>
+<button class="soft-card w-9 h-9 grid place-items-center text-[14px]" id="searchClear" style="display:none;" type="button">×</button>
+</div>
+<div class="surface-card flex-shrink-0 mb-2 p-3 text-[10px] text-[#8a8a8a]" id="emptyHint" style="display:none;">没有找到相关关系人，换个关键词或分类试试</div>
+<!-- 列表区：唯一可上下滑动的区域，字母索引浮在右侧 -->
+<div class="relative flex-1 min-h-0" id="listArea">
+<div class="h-full overflow-y-auto overflow-x-hidden main-scroll pr-3 pb-3" id="listScroll">
+<!-- 静态顺序为「按临近日排序」：距今天越近越靠前；名称模式由脚本按 data-pinyin 重排 -->
+<div class="flex flex-col gap-2.5" id="relationList">
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="妈妈" data-cat="亲人" data-date="11-13" data-index="1" data-letter="M" data-pinyin="mama" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-4.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">妈妈</span>
+<span class="rel-tag cat-tag">亲人</span>
+<span class="rel-tag">喜欢养生</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：围巾 · 生日 11月13日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="子墨" data-cat="朋友" data-date="11-30" data-index="13" data-letter="Z" data-pinyin="zimo" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-5.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">子墨</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">爱看书</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：钢笔 · 生日 11月30日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="王经理" data-cat="同事" data-date="12-08" data-index="4" data-letter="W" data-pinyin="wangjingli" data-occasion="乔迁"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-1.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">王经理</span>
+<span class="rel-tag cat-tag">同事</span>
+<span class="rel-tag">商务感</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：钢笔 · 乔迁 12月8日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="白露" data-cat="朋友" data-date="12-15" data-index="9" data-letter="B" data-pinyin="bailu" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-2.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">白露</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">香薰</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：香薰 · 生日 12月15日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="陈晨" data-cat="朋友" data-date="12-19" data-index="10" data-letter="C" data-pinyin="chenchen" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-3.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">陈晨</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">咖啡</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：挂耳咖啡 · 生日 12月19日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="女朋友" data-cat="亲人" data-date="12-24" data-index="3" data-letter="N" data-pinyin="nvpengyou" data-occasion="纪念日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-4.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">女朋友</span>
+<span class="rel-tag cat-tag">亲人</span>
+<span class="rel-tag">高颜值</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：香水 · 纪念日 12月24日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="老爸" data-cat="亲人" data-date="01-06" data-index="2" data-letter="L" data-pinyin="laoba" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-5.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">老爸</span>
+<span class="rel-tag cat-tag">亲人</span>
+<span class="rel-tag">好喝茶</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：剃须刀 · 生日 1月6日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="可可" data-cat="朋友" data-date="01-20" data-index="11" data-letter="K" data-pinyin="keke" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-1.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">可可</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">绿植</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：多肉 · 生日 1月20日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="阿希" data-cat="朋友" data-date="02-14" data-index="6" data-letter="A" data-pinyin="axi" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-2.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">阿希</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">手账</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：书签 · 生日 2月14日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="大学室友 阿哲" data-cat="朋友" data-date="03-22" data-index="5" data-letter="D" data-pinyin="daxueshiyouazhe" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-3.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">大学室友 阿哲</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">数码控</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：耳机 · 生日 3月22日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="蒙蒙" data-cat="朋友" data-date="04-05" data-index="7" data-letter="M" data-pinyin="mengmeng" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-4.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">蒙蒙</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">烘焙</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：模具 · 生日 4月5日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="泽泽" data-cat="朋友" data-date="05-16" data-index="8" data-letter="Z" data-pinyin="zeze" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-5.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">泽泽</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">球鞋</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：护腕 · 生日 5月16日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+<div class="relation-card card flex gap-2.5 p-2.5" data-name="子安" data-cat="朋友" data-date="06-01" data-index="12" data-letter="Z" data-pinyin="zian" data-occasion="生日"><a class="relation-card-link flex gap-2.5 flex-1 min-w-0" href="relation-detail.html">
+<img alt="用户头像" class="avatar-img w-10 h-10 flex-shrink-0" src="avatar-1.svg"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="relation-name text-[12px] font-bold">子安</span>
+<span class="rel-tag cat-tag">朋友</span>
+<span class="rel-tag">摄影</span>
+</div>
+<div class="relation-desc text-[10px] text-[#8a8a8a] mt-1">已送：胶卷 · 生日 6月1日</div>
+</div>
+</a>
+<button aria-label="更多操作" class="card-more w-6 h-6 soft-card grid place-items-center text-[12px] flex-shrink-0 self-center" title="更多操作" type="button">···</button>
+</div>
+</div>
+</div>
+<!-- 微信式右侧字母索引：A-Z 点击定位，# 仅展示不关联 -->
+<div class="alpha-index" id="alphaIndex" style="display:none;" title="点击字母定位到该首字母的关系人；# 为特殊符号开头的关系人（暂不关联）">
+<span data-letter="A">A</span><span data-letter="B">B</span><span data-letter="C">C</span><span data-letter="D">D</span><span data-letter="E">E</span><span data-letter="F">F</span><span data-letter="G">G</span><span data-letter="H">H</span><span data-letter="I">I</span>
+<span data-letter="J">J</span><span data-letter="K">K</span><span data-letter="L">L</span><span data-letter="M">M</span><span data-letter="N">N</span><span data-letter="O">O</span><span data-letter="P">P</span><span data-letter="Q">Q</span><span data-letter="R">R</span><span data-letter="S">S</span>
+<span data-letter="T">T</span><span data-letter="U">U</span><span data-letter="V">V</span><span data-letter="W">W</span><span data-letter="X">X</span><span data-letter="Y">Y</span><span data-letter="Z">Z</span><span class="alpha-hash">#</span>
+</div>
+</div>
+</main>
+<!-- 底部 Tab：礼品池 / 关系 / 社区 / 购物车 / 我的 -->
+<nav class="flex-shrink-0 relative border-t-[1.5px] border-[#1b1b1b] grid grid-cols-5 bg-white">
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="home.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7C10 7 8 6.6 8 5a2 2 0 0 1 4 0"/><path d="M12 7c2 0 4-.4 4-2a2 2 0 0 0-4 0"/></svg>礼品池
+      </a>
+<a class="bg-[#1b1b1b] text-white flex flex-col items-center gap-[3px] py-[7px] text-[10px] font-bold" href="relation.html" tab-active>
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.8 6.5-5.8 1 0 2 .2 2.9.6"/><path d="M17.5 20.5s-4-2.6-4-5.3a2.4 2.4 0 0 1 4-1.7 2.4 2.4 0 0 1 4 1.7c0 2.7-4 5.3-4 5.3z"/></svg>关系
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="community.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>探索
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="cart.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h8.2a1 1 0 0 0 1-.8L20 8H7"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>购物车
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="mine.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>我的
+      </a>
+</nav>
+<!-- 关系人更多操作菜单：点击卡片右侧 ··· 弹出 -->
+<div class="hidden absolute z-50 w-[112px] bg-white border-[1.3px] border-[#1b1b1b] py-1" id="cardMenu">
+<button class="block w-full text-left px-3 py-1.5 text-[11px]" id="editInfoBtn" type="button">修改信息</button>
+</div>
+</div>
+<script>
+    // 内置关系类型不可删除：亲人（早期定义的「家人」）、朋友（同时是删除后的兜底类型）
+    var PROTECTED = ['亲人', '朋友'];
+    var FALLBACK = '朋友';
+
+    var typeBar = document.getElementById('typeBar');
+    var catScroller = document.getElementById('catScroller');
+    var catRow = document.getElementById('catRow');
+    var activeCat = 'all';
+    var editing = false;
+
+    // 关系人搜索与排序（形式功能：只过滤 / 重排当前卡片，不存数据、不联网）
+    var listScroll = document.getElementById('listScroll');
+    var listEl = document.getElementById('relationList');
+    var cards = Array.prototype.slice.call(listEl.querySelectorAll('.relation-card'));
+    var searchInput = document.getElementById('relationSearch');
+    var clearBtn = document.getElementById('searchClear');
+    var countEl = document.getElementById('relationCount');
+    var titlePrefix = document.getElementById('listTitlePrefix');
+    var emptyEl = document.getElementById('emptyHint');
+    var sortToggle = document.getElementById('sortToggle');
+    var alphaIndex = document.getElementById('alphaIndex');
+    var mode = 'date';  // date = 按重要日子，name = 按名称
+
+    // 演示基准日：「今天」固定为 10月29日，妈妈的 11月13日 正好是「还有 15 天」；
+    // 其余关系人的倒计时按各自重要日与这个固定基准动态计算，不随真实系统日期漂移。
+    var DEMO_TODAY = new Date(2026, 9, 29);
+
+    // 距基准日最近的一次生日 / 纪念日（跨年自动取下一年）
+    function occasionDate(mmdd) {
+      var p = mmdd.split('-');
+      var y0 = DEMO_TODAY.getFullYear();
+      for (var y = y0; y <= y0 + 1; y++) {
+        var d = new Date(y, Number(p[0]) - 1, Number(p[1]));
+        if (d >= DEMO_TODAY) return d;
+      }
+      return new Date(y0 + 1, 0, 1);
+    }
+    function daysUntil(mmdd) {
+      return Math.round((occasionDate(mmdd) - DEMO_TODAY) / 86400000);
+    }
+    function fmtMD(d) { return (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+    // 建议购买日 / 包装日按重要日前 12 天 / 前 8 天推算（妈妈 11月13日 → 11月1日 / 11月5日）
+    function planText(mmdd) {
+      var d = occasionDate(mmdd);
+      var buy = new Date(d.getTime() - 12 * 86400000);
+      var wrap = new Date(d.getTime() - 8 * 86400000);
+      return '建议购买日：' + fmtMD(buy) + ' | 包装日：' + fmtMD(wrap);
+    }
+
+    function applySort() {
+      var sorted = cards.slice();
+      if (mode === 'date') {
+        sorted.sort(function (a, b) {
+          var diff = daysUntil(a.getAttribute('data-date')) - daysUntil(b.getAttribute('data-date'));
+          return diff || Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
+        });
+      } else {
+        // 按名称：用预置的全拼排序，保证同字母内顺序稳定（泽泽 → 子安 → 子墨）
+        sorted.sort(function (a, b) {
+          var pa = a.getAttribute('data-pinyin'), pb = b.getAttribute('data-pinyin');
+          if (pa === pb) return Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
+          return pa < pb ? -1 : 1;
+        });
+      }
+      sorted.forEach(function (c) { listEl.appendChild(c); });
+      listScroll.scrollTop = 0;
+    }
+
+    // 字母索引定位：找到列表中第一个「首字母 >= 所点字母」的可见联系人并置顶；
+    // 该字母无人时自动落到下一个有人的字母；后面都没有则拉到底。
+    // 若目标靠近末尾、剩余内容不足以把它推到顶部，浏览器会把 scrollTop 自动限制在最大值，
+    // 效果即「拉到底 / 最后一人显示在底部」，与市面通讯录一致。
+    function scrollToLetter(letter) {
+      var visible = Array.prototype.slice.call(listEl.querySelectorAll('.relation-card')).filter(function (c) {
+        return c.style.display !== 'none';
+      });
+      var target = null;
+      for (var i = 0; i < visible.length; i++) {
+        if (visible[i].getAttribute('data-letter') >= letter) { target = visible[i]; break; }
+      }
+      var top = target
+        ? target.getBoundingClientRect().top - listScroll.getBoundingClientRect().top + listScroll.scrollTop
+        : listScroll.scrollHeight;
+      listScroll.scrollTop = top;
+    }
+
+    function applyFilter() {
+      var q = searchInput.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (c) {
+        var name = c.getAttribute('data-name').toLowerCase();
+        var catOk = activeCat === 'all' || c.getAttribute('data-cat') === activeCat;
+        var hit = catOk && (!q || name.indexOf(q) !== -1);
+        c.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      countEl.textContent = shown;
+      titlePrefix.textContent = q ? '搜索结果' : (activeCat !== 'all' ? activeCat : '全部关系人');
+      emptyEl.style.display = shown === 0 ? '' : 'none';
+      clearBtn.style.display = q ? '' : 'none';
+    }
+
+    // 分类选中态：把描边按钮与深灰底白字互切
+    function syncCatUI() {
+      catRow.querySelectorAll('[data-cat]').forEach(function (b) {
+        var on = b.getAttribute('data-cat') === activeCat;
+        b.classList.toggle('cat-on', on); // 选中绿色底，未选中只有文字
+      });
+    }
+
+    // 删除关系类型：移除分类按钮；该类型下的关系人统一归到「朋友」，卡片标签同步；筛选回落到「全部」
+    function deleteType(name) {
+      if (!name || PROTECTED.indexOf(name) !== -1) return;
+      var btn = null;
+      catRow.querySelectorAll('[data-cat]').forEach(function (b) {
+        if (b.getAttribute('data-cat') === name) btn = b;
+      });
+      if (!btn) return;
+      btn.remove();
+      cards.forEach(function (c) {
+        if (c.getAttribute('data-cat') === name) {
+          c.setAttribute('data-cat', FALLBACK);
+          var tag = c.querySelector('.cat-tag');
+          if (tag) tag.textContent = FALLBACK;
+        }
+      });
+      if (activeCat === name) activeCat = 'all';
+      syncCatUI();
+      applyFilter();
+    }
+
+    // 分类行事件委托：先处理右上角删除钮，再处理分类筛选
+    catRow.addEventListener('click', function (e) {
+      var del = e.target.closest('.cat-del');
+      if (del) {
+        e.preventDefault();
+        e.stopPropagation();
+        deleteType(del.getAttribute('data-del'));
+        return;
+      }
+      if (e.target.closest('#catAddEntry')) return;
+      var btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCat = btn.getAttribute('data-cat');
+      syncCatUI();
+      applyFilter();
+    });
+
+    // 最右侧「编辑」按钮：切换关系类型编辑态，进入时自动把分类行滑到最右端露出「+ 新增类型」
+    var editTypeBtn = document.getElementById('editTypeBtn');
+    var catAddEntry = document.getElementById('catAddEntry');
+    var typeInputRow = document.getElementById('typeInputRow');
+    var newTypeInput = document.getElementById('newTypeInput');
+    var typeConfirm = document.getElementById('typeConfirm');
+    var typeCancel = document.getElementById('typeCancel');
+
+    function closeTypeInput() {
+      typeInputRow.style.display = 'none';
+      newTypeInput.value = '';
+      newTypeInput.placeholder = '新关系类型名称';
+    }
+
+    function setEditing(on) {
+      editing = on;
+      typeBar.classList.toggle('editing', on);
+      editTypeBtn.textContent = on ? '完成' : '编辑';
+      editTypeBtn.classList.toggle('bg-[#1b1b1b]', on);
+      editTypeBtn.classList.toggle('text-white', on);
+      if (on) {
+        requestAnimationFrame(function () {
+          catScroller.scrollLeft = catScroller.scrollWidth;
+        });
+      } else {
+        closeTypeInput();
+      }
+    }
+
+    // 编辑态内新增类型（只在本页临时显示，不跨页保存）；新增后继续保持在最右端
+    function addNewType() {
+      var name = newTypeInput.value.trim();
+      if (!name) {
+        newTypeInput.placeholder = '请先输入类型名称';
+        return;
+      }
+      if (name === '全部' || name === 'all') {
+        newTypeInput.placeholder = '该名称不可用';
+        return;
+      }
+      var exists = Array.prototype.some.call(catRow.querySelectorAll('[data-cat]'), function (b) {
+        return b.getAttribute('data-cat') === name;
+      });
+      if (exists) {
+        newTypeInput.placeholder = '该类型已存在';
+        return;
+      }
+      var btn = document.createElement('button');
+      btn.className = 'relative soft-card px-3 py-[5px] text-[11px] whitespace-nowrap';
+      btn.type = 'button';
+      btn.setAttribute('data-cat', name);
+      btn.appendChild(document.createTextNode(name));
+      var del = document.createElement('span');
+      del.className = 'cat-del';
+      del.setAttribute('data-del', name);
+      del.setAttribute('title', '删除关系类型：' + name);
+      del.textContent = '×';
+      btn.appendChild(del);
+      catRow.insertBefore(btn, catAddEntry);
+      closeTypeInput();
+      requestAnimationFrame(function () {
+        catScroller.scrollLeft = catScroller.scrollWidth;
+      });
+    }
+
+    editTypeBtn.addEventListener('click', function () { setEditing(!editing); });
+    catAddEntry.addEventListener('click', function () {
+      typeInputRow.style.display = 'flex';
+      newTypeInput.focus();
+    });
+    typeConfirm.addEventListener('click', addNewType);
+    typeCancel.addEventListener('click', closeTypeInput);
+    newTypeInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addNewType(); }
+      if (e.key === 'Escape') closeTypeInput();
+    });
+
+    // 右侧文字互切：按临近日排序 ↔ 按名称排序（名称模式显示右侧字母索引）
+    sortToggle.addEventListener('click', function () {
+      mode = mode === 'date' ? 'name' : 'date';
+      sortToggle.textContent = mode === 'date' ? '按临近日排序' : '按名称排序';
+      alphaIndex.style.display = mode === 'name' ? 'flex' : 'none';
+      applySort();
+    });
+
+    // 字母索引事件委托：# 无 data-letter，点击不做任何事（当前版本仅展示）
+    alphaIndex.addEventListener('click', function (e) {
+      var cell = e.target.closest('[data-letter]');
+      if (!cell) return;
+      scrollToLetter(cell.getAttribute('data-letter'));
+    });
+
+    searchInput.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', function () {
+      searchInput.value = '';
+      applyFilter();
+    });
+
+    // ===== 重要日子轮播：13 位关系人按重要日期循环 =====
+    var heroOrder = cards.slice().sort(function (a, b) {
+      var diff = daysUntil(a.getAttribute('data-date')) - daysUntil(b.getAttribute('data-date'));
+      return diff || Number(a.getAttribute('data-index')) - Number(b.getAttribute('data-index'));
+    });
+    var heroIndex = 0;
+    var heroCard = document.getElementById('heroCard');
+    var heroTitle = document.getElementById('heroTitle');
+    var heroName = document.getElementById('heroName');
+    var heroOccasion = document.getElementById('heroOccasion');
+    var heroCountdown = document.getElementById('heroCountdown');
+    var heroPlan = document.getElementById('heroPlan');
+    var heroPos = document.getElementById('heroPos');
+
+    function renderHero() {
+      var c = heroOrder[heroIndex];
+      var name = c.getAttribute('data-name');
+      var occ = c.getAttribute('data-occasion') || '重要日';
+      var date = c.getAttribute('data-date');
+      // 关系人 + 重要日 两个独立字段组合，不再是写死的一个词
+      heroName.textContent = name;
+      heroOccasion.textContent = occ;
+      // 长名字自动缩字号，避免与右侧倒计时框挤在一行
+      var len = (name + occ).length;
+      heroTitle.style.fontSize = len > 8 ? '15px' : (len > 6 ? '17px' : '20px');
+      // 倒计时按各自重要日计算，基准「今天」固定为 DEMO_TODAY（妈妈 = 还有 15 天）
+      heroCountdown.textContent = '还有 ' + daysUntil(date) + ' 天';
+      heroPlan.textContent = planText(date);
+      heroPos.textContent = '· ' + (heroIndex + 1) + '/' + heroOrder.length;
+    }
+    // delta +1 = 下一位（日期更远）；-1 = 上一位（日期更近）；首尾循环
+    function heroStep(delta) {
+      heroIndex = (heroIndex + delta + heroOrder.length) % heroOrder.length;
+      renderHero();
+      // 左右切换时给卡片一个方向明确的滑入动画
+      heroCard.classList.remove('hero-in-left', 'hero-in-right');
+      void heroCard.offsetWidth;
+      heroCard.classList.add(delta > 0 ? 'hero-in-right' : 'hero-in-left');
+    }
+
+    document.getElementById('heroPrev').addEventListener('click', function () { heroStep(-1); });
+    document.getElementById('heroNext').addEventListener('click', function () { heroStep(1); });
+
+    // 左右滑动：向右 → 下一位，向左 → 上一位；滑动后抑制卡片跳转
+    var dragX = null, swiped = false;
+    heroCard.addEventListener('touchstart', function (e) {
+      dragX = e.changedTouches[0].clientX; swiped = false;
+    }, { passive: true });
+    heroCard.addEventListener('touchend', function (e) {
+      if (dragX === null) return;
+      var dx = e.changedTouches[0].clientX - dragX;
+      if (Math.abs(dx) > 30) { swiped = true; heroStep(dx > 0 ? 1 : -1); }
+      dragX = null;
+    });
+    heroCard.addEventListener('mousedown', function (e) {
+      dragX = e.clientX; swiped = false;
+    });
+    document.addEventListener('mouseup', function (e) {
+      if (dragX === null) return;
+      var dx = e.clientX - dragX;
+      if (Math.abs(dx) > 30) { swiped = true; heroStep(dx > 0 ? 1 : -1); }
+      dragX = null;
+    });
+    heroCard.addEventListener('click', function (e) {
+      if (swiped) { e.preventDefault(); swiped = false; }
+    });
+
+    renderHero();
+    applySort();
+    applyFilter();
+
+    // 重要日子卡片收起 / 展开：收起后列表区自动获得更多高度
+    var heroShell = document.getElementById('heroShell');
+    var heroToggle = document.getElementById('heroToggle');
+    heroToggle.addEventListener('click', function () {
+      var collapsed = heroShell.classList.toggle('is-collapsed');
+      heroToggle.textContent = collapsed ? '▼' : '▲';
+      heroToggle.setAttribute('title', collapsed ? '展开重要日子' : '收起重要日子');
+      heroToggle.setAttribute('aria-label', collapsed ? '展开重要日子' : '收起重要日子');
+    });
+
+    // 卡片右侧 ···：弹出「修改信息」，带入当前卡片信息跳到 relation-add.html 编辑模式
+    var cardMenu = document.getElementById('cardMenu');
+    var editTarget = null;
+    var hostBox = document.querySelector('.phone-screen') || document.body;
+    listEl.addEventListener('click', function (e) {
+      var more = e.target.closest('.card-more');
+      if (!more) {
+        if (!e.target.closest('#cardMenu')) cardMenu.classList.add('hidden');
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      editTarget = more.closest('.relation-card');
+      var r = more.getBoundingClientRect();
+      var host = hostBox.getBoundingClientRect();
+      cardMenu.style.left = Math.max(4, Math.round(r.right - host.left - 112)) + 'px';
+      cardMenu.style.top = Math.min(Math.round(r.bottom - host.top + 2), host.height - 48) + 'px';
+      cardMenu.classList.remove('hidden');
+    });
+
+    document.getElementById('editInfoBtn').addEventListener('click', function () {
+      if (!editTarget) return;
+      var chips = editTarget.querySelectorAll('.rel-tag');
+      var idea = chips.length > 1 ? chips[1].textContent.trim() : '';
+      var catTags = editTarget.querySelectorAll('.cat-tag');
+      var cats = [];
+      catTags.forEach(function (t) { cats.push(t.textContent.trim()); });
+      if (!cats.length && editTarget.getAttribute('data-cat')) cats.push(editTarget.getAttribute('data-cat'));
+      var q = 'edit=1&name=' + encodeURIComponent(editTarget.getAttribute('data-name')) +
+        '&cat=' + encodeURIComponent(cats[0] || '') +
+        '&cats=' + encodeURIComponent(cats.join(',')) +
+        '&occasion=' + encodeURIComponent(editTarget.getAttribute('data-occasion') || '') +
+        '&date=' + encodeURIComponent(editTarget.getAttribute('data-date') || '') +
+        '&idea=' + encodeURIComponent(idea);
+      location.href = 'relation-add.html?' + q;
+    });
+
+    // 应用从 relation-add.html 修改模式保存回来的信息（名称 / 多关系类型 / 偏好 / 日期）
+    (function () {
+      var raw;
+      try { raw = sessionStorage.getItem('relationEdits'); } catch (err) { return; }
+      if (!raw) return;
+      var edits;
+      try { edits = JSON.parse(raw); } catch (err) { return; }
+      cards.forEach(function (c) {
+        var e = edits[c.getAttribute('data-name')];
+        if (!e) return;
+        if (e.name) {
+          c.setAttribute('data-name', e.name);
+          var nameEl = c.querySelector('.relation-name');
+          if (nameEl) nameEl.textContent = e.name;
+        }
+        if (e.cats && e.cats.length) {
+          c.setAttribute('data-cat', e.cats[0]);
+          c.setAttribute('data-cats', e.cats.join(','));
+          var tag = c.querySelector('.cat-tag');
+          if (tag) {
+            tag.textContent = e.cats[0];
+            for (var i = 1; i < e.cats.length; i++) {
+              var extra = document.createElement('span');
+              extra.className = 'cat-tag soft-card px-1.5 py-[1px] text-[9px]';
+              extra.textContent = e.cats[i];
+              tag.parentNode.insertBefore(extra, tag.nextSibling);
+            }
+          }
+        }
+        if (e.idea) {
+          var chips = c.querySelectorAll('.soft-card');
+          if (chips.length > 1) chips[1].textContent = e.idea;
+        }
+        if (e.date) c.setAttribute('data-date', e.date);
+        if (e.occasion) c.setAttribute('data-occasion', e.occasion);
+        var desc = c.querySelector('.relation-desc');
+        if (desc && e.date) {
+          var parts = e.date.split('-');
+          desc.textContent = '已送：' + (e.idea || '') + ' · ' + (e.occasion || '') + ' ' + Number(parts[0]) + '月' + Number(parts[1]) + '日';
+        }
+      });
+      try { sessionStorage.removeItem('relationEdits'); } catch (err) {}
+      applyFilter();
+    })();
+  </script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

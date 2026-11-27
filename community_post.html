@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>帖子详情 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .media-photo { background:var(--card); border:1.3px solid var(--ink-2); border-radius:4px 6px 4px 5px/5px 4px 6px 4px; position:relative; overflow:hidden; }
+  .media-photo::before, .media-photo::after { content:""; position:absolute; left:0; right:0; top:50%; height:1.2px; background:var(--ink-3); transform-origin:center; }
+  .media-photo::before { transform:rotate(26deg); }
+  .media-photo::after { transform:rotate(-26deg); }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  .top-tab { position:relative; padding-bottom:5px; }
+  .top-tab::after { content:""; position:absolute; left:50%; bottom:0; width:22px; height:2px; background:var(--ink); transform:translateX(-50%); opacity:0; transition:opacity .18s ease; }
+  .top-tab.is-on { font-weight:700; color:var(--ink); }
+  .top-tab.is-on::after { opacity:1; }
+  .cmt-like, .bar-btn { transition: transform .12s ease; }
+  .cmt-like:active, .bar-btn:active { transform:scale(.94); }
+  .like-mark path, .bar-mark path, .star-mark polygon { transition: fill .18s ease; }
+  .cmt-like.is-on .like-mark path { fill:var(--ink); }
+  .bar-btn.is-on .bar-mark path { fill:var(--ink); }
+  .bar-btn.is-on .star-mark polygon { fill:var(--ink); }
+  .cmt-like.is-on, .bar-btn.is-on { color:var(--ink); font-weight:700; }
+  .cmt-head { cursor:pointer; }
+  .cmt-head:hover .cmt-name { text-decoration:underline; }
+  .my-comment { border-color:var(--primary); }
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<!-- 顶部：返回 / 正文 / 评论 / 分享 -->
+<header class="flex-shrink-0 flex items-center px-4 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回探索" class="w-8 h-8 soft-card grid place-items-center flex-shrink-0" href="community.html">
+<svg aria-hidden="true" class="text-[16px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<div class="flex-1 flex items-center justify-center gap-9">
+<button class="top-tab is-on text-[13px] text-[#4a4a4a]" id="tabBody" type="button">正文</button>
+<button class="top-tab text-[13px] text-[#4a4a4a]" id="tabComment" type="button">评论</button>
+</div>
+<span aria-label="分享" class="w-8 h-8 soft-card grid place-items-center flex-shrink-0">
+<svg aria-hidden="true" class="text-[15px] text-[#4a4a4a] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M8 11l8-4.5M8 13l8 4.5"/></svg>
+</span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-4" id="mainScroll">
+<!-- 作者信息 -->
+<div class="flex items-center gap-2">
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-3.svg"/>
+<div class="flex-1"><div class="text-[11px] font-bold">小林不加班</div><div class="text-[9px] text-[#9a9a9a]">2 小时前 · 送长辈</div></div>
+<span class="soft-card px-2 py-[3px] text-[9px]">+ 关注</span>
+</div>
+<h1 class=" text-[21px] font-bold leading-snug mt-3">挑了两周，最后败给「用得上」</h1>
+<p class="text-[12px] leading-[1.9] mt-2">给妈妈挑生日礼物挑了两周，最后选了按摩仪。她嘴上说浪费钱，第二天就带去跳广场舞了。经验：长辈真的更在意「用得上」。</p>
+<a aria-label="查看礼物详情" class="media-photo w-full h-[150px] mt-3 block" href="gift-detail.html" title="查看礼物详情"></a>
+<a class="block text-[9px] text-[#9a9a9a] mt-1 font-bold underline" href="gift-detail.html" title="查看礼物详情">颈椎按摩仪<span class="inline-block font-normal">（点击进入商品详情页）</span></a>
+<section class="mt-4"><div class="text-[10px] tracking-[0.12em] text-[#8a8a8a]">01 / 挑选礼物环节</div><p class="text-[12px] leading-[1.9] mt-1.5">一开始列了七八个候选：围巾、保健品、足浴盆、智能手环……翻了两天买家秀，越看越拿不准。围巾去年送过，保健品她总忘吃，手环又怕她嫌充电麻烦，最后清单上只剩按摩仪和一套茶具。</p></section>
+<section class="mt-4"><div class="text-[10px] tracking-[0.12em] text-[#8a8a8a]">02 / 选礼纠结</div><p class="text-[12px] leading-[1.9] mt-1.5">预算卡在 400 以内，最怕的是「买了不用」。购物车加加减减好几回，一度想直接问她想要什么，又觉得这样就没有惊喜了。茶具好看，可她平时只喝白水，还是被我划掉了。</p></section>
+<section class="mt-4"><div class="text-[10px] tracking-[0.12em] text-[#8a8a8a]">03 / 选礼情绪</div><p class="text-[12px] leading-[1.9] mt-1.5">下单前那晚反复改收货地址，贺卡措辞删了三遍，纠结到差点关掉页面。后来想通了：她嘴上说别乱花钱，其实只是怕我乱花，东西真用得上，她比谁都开心。</p></section>
+<section class="mt-4"><div class="text-[10px] tracking-[0.12em] text-[#8a8a8a]">04 / 送达之后</div><p class="text-[12px] leading-[1.9] mt-1.5">到货那天先被念叨了十分钟，第二天一早她就带着去广场舞队给姐妹们看。这两周的纠结，值了。</p></section>
+<!-- 评论区 -->
+<section class="mt-5 pt-3 border-t-[1.5px]  border-[#1b1b1b]" id="commentSection">
+<div class="flex items-center justify-between">
+<h3 class=" text-[18px] font-bold">评论区</h3>
+<span class="text-[10px] text-[#8a8a8a]">共 <span id="commentCount">32</span> 条</span>
+</div>
+<div class="mt-3 flex flex-col gap-2.5" id="commentList">
+<!-- 评论 1 -->
+<article class="soft-card p-2.5" data-index="0">
+<div class="cmt-head flex items-start gap-2">
+<img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-2.svg"/>
+<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">阿哲的礼物清单</span><span class="soft-card px-1 py-[1px] text-[8px]">已购</span></div>
+<p class="text-[11px] leading-relaxed mt-1">跟风入了同款，我妈也是先念叨乱花钱，第三天就自己找遥控器了。热敷档最常用，力度有三档，长辈用中档刚好。</p></div>
+</div>
+<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]">
+<span class="text-[9px] text-[#8a8a8a]">沙发 · 1 小时前</span>
+<div class="flex items-center gap-2">
+<button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">46</span></button>
+<button aria-label="查看回复" class="cmt-reply flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="text-[13px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="reply-num">3</span></button>
+<button class="cmt-expand text-[9px] text-[#4a4a4a] underline decoration-dashed" type="button">展开</button>
+</div>
+</div>
+<div class="reply-area hidden mt-2 pt-2 border-t  border-[#d8d8d5] flex flex-col gap-1.5"></div>
+</article>
+<!-- 评论 2 -->
+<article class="soft-card p-2.5" data-index="1">
+<div class="cmt-head flex items-start gap-2">
+<img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-3.svg"/>
+<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">礼盒控·Mia</span><span class="soft-card px-1 py-[1px] text-[8px]">已购</span></div>
+<p class="text-[11px] leading-relaxed mt-1">上周下单送姑姑，包装比想象中体面，还塞了张手写卡片。唯一小缺点是有轻微噪音，夜里用会有点明显。</p></div>
+</div>
+<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]">
+<span class="text-[9px] text-[#8a8a8a]">板凳 · 1 小时前</span>
+<div class="flex items-center gap-2">
+<button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">28</span></button>
+<button aria-label="查看回复" class="cmt-reply flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="text-[13px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="reply-num">2</span></button>
+<button class="cmt-expand text-[9px] text-[#4a4a4a] underline decoration-dashed" type="button">展开</button>
+</div>
+</div>
+<div class="reply-area hidden mt-2 pt-2 border-t  border-[#d8d8d5] flex flex-col gap-1.5"></div>
+</article>
+<!-- 评论 3 -->
+<article class="soft-card p-2.5" data-index="2">
+<div class="cmt-head flex items-start gap-2">
+<img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-4.svg"/>
+<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">慢慢挑</span><span class="soft-card px-1 py-[1px] text-[8px]">想买</span></div>
+<p class="text-[11px] leading-relaxed mt-1">还没买，被种草了。想问下长辈偏瘦的话肩颈那块会不会硌？等月底活动再看看价格就下单。</p></div>
+</div>
+<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]">
+<span class="text-[9px] text-[#8a8a8a]">地板 · 40 分钟前</span>
+<div class="flex items-center gap-2">
+<button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">15</span></button>
+<button aria-label="查看回复" class="cmt-reply flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="text-[13px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="reply-num">1</span></button>
+<button class="cmt-expand text-[9px] text-[#4a4a4a] underline decoration-dashed" type="button">展开</button>
+</div>
+</div>
+<div class="reply-area hidden mt-2 pt-2 border-t  border-[#d8d8d5] flex flex-col gap-1.5"></div>
+</article>
+<!-- 评论 4 -->
+<article class="soft-card p-2.5" data-index="3">
+<div class="cmt-head flex items-start gap-2">
+<img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-5.svg"/>
+<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">橙子汽水</span><span class="soft-card px-1 py-[1px] text-[8px]">想买</span></div>
+<p class="text-[11px] leading-relaxed mt-1">预算就卡在 400，这个刚好。已经加进购物车了，等妈妈生日前一周再下手，怕提前买了藏不住。</p></div>
+</div>
+<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]">
+<span class="text-[9px] text-[#8a8a8a]">4 楼 · 25 分钟前</span>
+<div class="flex items-center gap-2">
+<button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">9</span></button>
+<button aria-label="查看回复" class="cmt-reply flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="text-[13px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="reply-num">0</span></button>
+<button class="cmt-expand text-[9px] text-[#4a4a4a] underline decoration-dashed" type="button">展开</button>
+</div>
+</div>
+<div class="reply-area hidden mt-2 pt-2 border-t  border-[#d8d8d5] flex flex-col gap-1.5"></div>
+</article>
+<!-- 评论 5 -->
+<article class="soft-card p-2.5" data-index="4">
+<div class="cmt-head flex items-start gap-2">
+<img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-1.svg"/>
+<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">老周不加班</span><span class="soft-card px-1 py-[1px] text-[8px]">已购</span></div>
+<p class="text-[11px] leading-relaxed mt-1">买给岳父的，用了两天他主动问能不能再买一个送棋友。跟风成功，就是包装盒被我拆得有点惨。</p></div>
+</div>
+<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]">
+<span class="text-[9px] text-[#8a8a8a]">5 楼 · 12 分钟前</span>
+<div class="flex items-center gap-2">
+<button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">33</span></button>
+<button aria-label="查看回复" class="cmt-reply flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="text-[13px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="reply-num">2</span></button>
+<button class="cmt-expand text-[9px] text-[#4a4a4a] underline decoration-dashed" type="button">展开</button>
+</div>
+</div>
+<div class="reply-area hidden mt-2 pt-2 border-t  border-[#d8d8d5] flex flex-col gap-1.5"></div>
+</article>
+<!-- 评论 6 -->
+<article class="soft-card p-2.5" data-index="5">
+<div class="cmt-head flex items-start gap-2">
+<img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-2.svg"/>
+<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">小满</span><span class="soft-card px-1 py-[1px] text-[8px]">想买</span></div>
+<p class="text-[11px] leading-relaxed mt-1">评论区看得我直接下单了，希望我妈别又嘴硬。等用一段时间回来补个细节反馈。</p></div>
+</div>
+<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]">
+<span class="text-[9px] text-[#8a8a8a]">6 楼 · 刚刚</span>
+<div class="flex items-center gap-2">
+<button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">6</span></button>
+<button aria-label="查看回复" class="cmt-reply flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button"><svg aria-hidden="true" class="text-[13px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg><span class="reply-num">0</span></button>
+<button class="cmt-expand text-[9px] text-[#4a4a4a] underline decoration-dashed" type="button">展开</button>
+</div>
+</div>
+<div class="reply-area hidden mt-2 pt-2 border-t  border-[#d8d8d5] flex flex-col gap-1.5"></div>
+</article>
+</div>
+<div class="text-center text-[10px] text-[#9a9a9a] py-3">— 已加载全部评论 —</div>
+</section>
+<div class="h-[160px]"></div>
+</main>
+<!-- 底部：输入框（含发送）/ 点赞 / 星标收藏 -->
+<div class="flex-shrink-0 border-t-[1.5px] border-[#1b1b1b] px-3 py-2.5 bg-white flex items-center gap-3">
+<div class="flex-1 min-w-0 soft-card h-9 flex items-center pl-3 pr-1">
+<input aria-label="写评论" class="flex-1 min-w-0 bg-transparent outline-none text-[11px] placeholder:text-[#9a9a9a]" id="chatInput" placeholder="来说点什么吧!" type="text"/>
+<button aria-label="发送评论" class="w-9 h-7 grid place-items-center bg-[#1b1b1b] text-white flex-shrink-0" id="sendBtn" type="button">
+<svg aria-hidden="true" class="text-[15px] ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+</button>
+</div>
+<button aria-label="点赞" aria-pressed="false" class="bar-btn flex flex-col items-center gap-[2px] w-9 flex-shrink-0 text-[9px] text-[#4a4a4a]" id="barLike" type="button">
+<svg aria-hidden="true" class="bar-mark" height="17" viewBox="0 0 24 24" width="17"><path d="M2 21h4V9H2v12zM22 10c0-1.1-.9-2-2-2h-6.3l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.58 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V10z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.4"></path></svg>
+<span class="bar-num">128</span>
+</button>
+<button aria-label="收藏" aria-pressed="false" class="bar-btn flex flex-col items-center gap-[2px] w-9 flex-shrink-0 text-[9px] text-[#4a4a4a]" id="barFav" type="button">
+<svg aria-hidden="true" class="star-mark" height="17" viewBox="0 0 24 24" width="17"><polygon fill="none" points="12,2.6 15.1,8.8 22.2,9.8 17.1,14.6 18.3,21.7 12,18.5 5.7,21.7 6.9,14.6 1.8,9.8 8.9,8.8" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></polygon></svg>
+<span class="bar-num">62</span>
+</button>
+</div>
+</div>
+<script>
+  (function () {
+    var mainScroll = document.getElementById('mainScroll');
+    var commentSection = document.getElementById('commentSection');
+    var commentList = document.getElementById('commentList');
+    var tabBody = document.getElementById('tabBody');
+    var tabComment = document.getElementById('tabComment');
+    var chatInput = document.getElementById('chatInput');
+    var sendBtn = document.getElementById('sendBtn');
+    var commentCount = document.getElementById('commentCount');
+    var replyTarget = null;
+
+    function setTab(which) {
+      tabBody.classList.toggle('is-on', which === 'body');
+      tabComment.classList.toggle('is-on', which === 'comment');
+    }
+    function sectionTop() {
+      return commentSection.getBoundingClientRect().top - mainScroll.getBoundingClientRect().top + mainScroll.scrollTop - 4;
+    }
+    tabComment.addEventListener('click', function () {
+      setTab('comment');
+      var max = mainScroll.scrollHeight - mainScroll.clientHeight;
+      mainScroll.scrollTo({ top: Math.max(0, Math.min(sectionTop(), max)), behavior: 'smooth' });
+    });
+    tabBody.addEventListener('click', function () { setTab('body'); mainScroll.scrollTo({ top: 0, behavior: 'smooth' }); });
+    mainScroll.addEventListener('scroll', function () {
+      var top = commentSection.getBoundingClientRect().top - mainScroll.getBoundingClientRect().top;
+      setTab(top <= 12 ? 'comment' : 'body');
+    });
+
+    // 预设回复：3 条显示「展示更多」，0/1/2 条按实际条数展示
+    var seeded = [
+      [['小林不加班','同款！我妈也是从嫌弃到真香，热敷档她天天用。'],['慢慢挑','请问中档够用吗？长辈偏瘦的话。'],['礼盒控·Mia','礼盒确实体面，贺卡加分。']],
+      [['阿哲的礼物清单','手写卡片这个细节太加分了'],['橙子汽水','噪音确实有，不过晚上基本不用']],
+      [['小林不加班','偏瘦的长辈建议先试中档，别一上来就强档。']],
+      [],
+      [['阿哲的礼物清单','棋友同款预定～'],['小满','已经加购物车了，等活动']],
+      []
+    ];
+
+    function replyNode(name, text) {
+      var div = document.createElement('div');
+      div.className = 'text-[10px] text-[#4a4a4a] leading-relaxed';
+      var strong = document.createElement('span');
+      strong.className = 'font-bold';
+      strong.textContent = name + '：';
+      div.appendChild(strong);
+      div.appendChild(document.createTextNode(text));
+      return div;
+    }
+
+    Array.prototype.forEach.call(commentList.querySelectorAll('article'), function (article) {
+      var idx = Number(article.getAttribute('data-index'));
+      var area = article.querySelector('.reply-area');
+      seeded[idx].forEach(function (item) { area.appendChild(replyNode(item[0], item[1])); });
+      if (seeded[idx].length >= 3) {
+        var more = document.createElement('div');
+        more.className = 'text-[9px] text-[#8a8a8a] underline decoration-dashed';
+        more.textContent = '展示更多';
+        area.appendChild(more);
+      }
+      function toggle() {
+        var opening = area.classList.contains('hidden');
+        area.classList.toggle('hidden', !opening);
+        article.querySelector('.cmt-expand').textContent = opening ? '收起' : '展开';
+      }
+      article.querySelector('.cmt-reply').addEventListener('click', toggle);
+      article.querySelector('.cmt-expand').addEventListener('click', toggle);
+
+      // 点击评论用户区域进行引用；虚线以下的空白区域不响应
+      article.querySelector('.cmt-head').addEventListener('click', function () {
+        replyTarget = article;
+        chatInput.value = '回复 @' + article.querySelector('.cmt-name').textContent + '：';
+        chatInput.focus();
+      });
+
+      article.querySelector('.cmt-like').addEventListener('click', function (e) {
+        var btn = e.currentTarget;
+        var on = btn.classList.toggle('is-on');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var num = btn.querySelector('.like-num');
+        num.textContent = Number(num.textContent) + (on ? 1 : -1);
+      });
+    });
+
+    function sendComment() {
+      var text = chatInput.value.trim();
+      if (!text) return;
+      if (replyTarget) {
+        var area = replyTarget.querySelector('.reply-area');
+        area.classList.remove('hidden');
+        replyTarget.querySelector('.cmt-expand').textContent = '收起';
+        area.appendChild(replyNode('张三', text.replace(/^回复 @[^：]+：/, '')));
+        var num = replyTarget.querySelector('.reply-num');
+        num.textContent = Number(num.textContent) + 1;
+        replyTarget = null;
+      } else {
+        var article = document.createElement('article');
+        article.className = 'soft-card my-comment p-2.5';
+        var safe = document.createElement('div');
+        safe.textContent = text;
+        article.innerHTML = '<div class="flex items-start gap-2"><img alt="用户头像" class="avatar-img w-7 h-7 flex-shrink-0" src="avatar-3.svg"/>' +
+          '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="cmt-name text-[11px] font-bold">张三</span>' +
+          '<span class="soft-card px-1 py-[1px] text-[8px]">我</span></div><p class="text-[11px] leading-relaxed mt-1"></p></div></div>' +
+          '<div class="mt-2 pt-1.5 flex items-center justify-between border-t  border-[#d5d5d3]"><span class="text-[9px] text-[#8a8a8a]">我 · 刚刚</span>' +
+          '<div class="flex items-center gap-2"><button aria-label="点赞" aria-pressed="false" class="cmt-like flex items-center gap-1 text-[10px] text-[#4a4a4a]" type="button">' +
+          '<svg aria-hidden="true" class="like-mark" height="13" viewBox="0 0 24 24" width="13"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="like-num">0</span></button></div></div>';
+        article.querySelector('p').appendChild(safe);
+        article.querySelector('.cmt-like').addEventListener('click', function (e) {
+          var btn = e.currentTarget;
+          var on = btn.classList.toggle('is-on');
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          var n = btn.querySelector('.like-num');
+          n.textContent = Number(n.textContent) + (on ? 1 : -1);
+        });
+        commentList.insertBefore(article, commentList.firstChild);
+        commentCount.textContent = Number(commentCount.textContent) + 1;
+        // 视角移到「我」的评论
+        setTimeout(function () { article.scrollIntoView({ behavior:'smooth', block:'center' }); }, 60);
+      }
+      chatInput.value = '';
+    }
+
+    sendBtn.addEventListener('click', sendComment);
+    chatInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendComment(); } });
+
+    ['barLike', 'barFav'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      btn.addEventListener('click', function () {
+        var on = btn.classList.toggle('is-on');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var num = btn.querySelector('.bar-num');
+        num.textContent = Number(num.textContent) + (on ? 1 : -1);
+      });
+    });
+  })();
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

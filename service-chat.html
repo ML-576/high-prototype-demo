@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css"><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>客服会话 - 礼品之心 高保真原型</title>
+<style>:root{--ink:var(--primary);--ink-3:var(--muted)}*{-webkit-tap-highlight-color:transparent}body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--soft)}.card{border:1.5px solid var(--ink);border-radius:10px 8px 11px 9px/9px 11px 8px 10px}.soft-card{border:1.3px solid var(--ink-3);border-radius:9px 11px 8px 10px/11px 8px 10px 9px}.surface-card{border:1.5px dashed var(--ink-3);border-radius:10px 8px 12px 9px/9px 12px 8px 10px}.{font-family:"KaiTi","STKaiti",serif}html{width:100%;height:100%;margin:0;background:var(--soft)}body{width:393px;height:852px;margin:0 auto;overflow:hidden}body>div:first-child{width:393px;height:852px;max-width:none;max-height:none}</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b  border-[#b9b9b6]"><a aria-label="返回我的消息" class="w-8 h-8 soft-card grid place-items-center" href="messages.html"><svg aria-hidden="true" class="ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg></a><div class="text-center"><h1 class="text-[14px] font-bold">在线客服</h1><div class="text-[9px] text-[#8a8a8a] mt-1">颈椎按摩仪 · 温热款</div></div><span class="w-8 h-8"></span></header>
+<main class="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-3" id="chatList"><div class="text-center text-[9px] text-[#8a8a8a] mb-3">客服通常会在 5 分钟内回复</div><div class="flex items-start gap-2"><span class="w-7 h-7 rounded-full border border-[#4a4a4a] grid place-items-center text-[8px]">客服</span><div class="surface-card p-2.5 text-[11px] leading-relaxed">你好，我可以帮你确认商品规格、发货时间和售后政策。</div></div><div class="flex justify-end mt-3"><div class="soft-card p-2.5 text-[11px]">我想确认一下礼盒什么时候可以发货。</div></div><div class="flex items-start gap-2 mt-3"><span class="w-7 h-7 rounded-full border border-[#4a4a4a] grid place-items-center text-[8px]">客服</span><div class="surface-card p-2.5 text-[11px] leading-relaxed">演示客服：现货商品通常 24 小时内发出，具体以订单和库存为准。</div></div></main>
+<div class="flex-shrink-0 border-t-[1.5px] border-[#1b1b1b] p-3 bg-white"><div class="flex gap-2"><input class="soft-card flex-1 px-3 py-2 text-[11px] outline-none" id="chatInput" placeholder="输入咨询内容"/><button class="card px-3 py-2 bg-[#1b1b1b] text-white text-[11px]" id="chatSend" type="button">发送</button></div><div class="text-[9px] text-[#8a8a8a] mt-2">当前为前端模拟客服；真人客服与订单查询需后端接入。</div></div>
+</div><script>document.getElementById('chatSend').addEventListener('click',function(){var input=document.getElementById('chatInput');var text=input.value.trim();if(!text)return;var list=document.getElementById('chatList');list.innerHTML+='<div class="flex justify-end mt-3"><div class="soft-card p-2.5 text-[11px]">'+text.replace(/[<>]/g,'')+'</div></div><div class="flex items-start gap-2 mt-3"><span class="w-7 h-7 rounded-full border border-[#4a4a4a] grid place-items-center text-[8px]">客服</span><div class="surface-card p-2.5 text-[11px] leading-relaxed">已收到你的问题，演示客服会继续为你提供商品信息。</div></div>';input.value='';list.scrollTop=list.scrollHeight});document.getElementById('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('chatSend').click()});</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body><script>(function(){var product=new URLSearchParams(location.search).get('product');if(product){var label=document.querySelector('header .text-center div');if(label)label.textContent=product}})();</script></html>

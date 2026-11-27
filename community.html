@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>探索 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .media-photo { background:var(--card); border:1.3px solid var(--ink-2); border-radius:4px 6px 4px 5px/5px 4px 6px 4px; position:relative; overflow:hidden; }
+  .media-photo::before, .media-photo::after { content:""; position:absolute; left:0; right:0; top:50%; height:1.2px; background:var(--ink-3); transform-origin:center; }
+  .media-photo::before { transform:rotate(24deg); }
+  .media-photo::after { transform:rotate(-24deg); }
+  .scroll-x { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
+  .scroll-x::-webkit-scrollbar { display:none; }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  /* 帖子收藏：书签默认只有外轮廓，点亮后填充全黑；仅本页两态反馈，不与其他页面关联 */
+  .fav-btn { transition: transform .12s ease; }
+  .fav-btn:active { transform: scale(.94); }
+  .fav-btn .fav-mark polygon { transition: fill .18s ease; }
+  .fav-btn.is-on { color:var(--primary); font-weight:700; }
+  .fav-btn.is-on .fav-mark polygon { fill:var(--primary); }
+  /* 帖子整卡可点：透明覆盖层承接跳转，图片与收藏按钮用更高层级保持自身链接 */
+  .post-cover { border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 px-4 pt-4 pb-3 border-b  border-[#b9b9b6]">
+<div class="flex items-center">
+<div>
+<h1 class=" text-[22px] font-bold leading-none">探索</h1>
+</div>
+</div>
+<div class="mt-3 flex gap-2">
+<a class="soft-card flex-1 py-2 text-center text-[11px]" href="messages.html">我的消息</a>
+<a class="card flex-1 py-2 text-center text-[11px] bg-[#1b1b1b] text-white" href="community.html">社区</a>
+</div>
+<!-- 搜索框：与礼品池同款高保真样式 -->
+<div class="mt-3 flex items-center gap-2">
+<div class="flex-1 soft-card h-9 flex items-center px-3 gap-2">
+<svg aria-hidden="true" class="text-[#8a8a8a] text-[15px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+<span class="text-[12px] text-[#9a9a9a]">搜索帖子、礼物或话题</span>
+</div>
+</div>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-4">
+<!-- 帖子 1 -->
+<article class="card p-3 mb-3 relative">
+<a aria-label="查看帖子详情" class="post-cover absolute inset-0 z-10" href="community_post.html" title="查看帖子详情"></a>
+<div class="flex items-center gap-2">
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-3.svg"/>
+<div class="flex-1">
+<div class="text-[11px] font-bold">小林不加班</div>
+<div class="text-[9px] text-[#9a9a9a]">2 小时前 · 送长辈</div>
+</div>
+<span class="soft-card px-1.5 py-[1px] text-[9px]">关注</span>
+</div>
+<p class="text-[12px] leading-relaxed mt-2">给妈妈挑生日礼物挑了两周，最后选了按摩仪。她嘴上说浪费钱，第二天就带去跳广场舞了。经验：长辈真的更在意「用得上」。</p>
+<a aria-label="查看礼物详情" class="media-photo w-full h-[150px] mt-2 block relative z-20" href="gift-detail.html" title="查看礼物详情"></a>
+<div class="mt-2 flex items-center gap-4 text-[10px] text-[#4a4a4a]">
+<span class="flex items-center gap-1"><svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.7 3.5 9.8A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8c0 5.9-8.5 10.7-8.5 10.7z"/></svg>128</span>
+<span class="flex items-center gap-1"><svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg>32</span>
+<button aria-label="收藏" aria-pressed="false" class="fav-btn relative z-20 flex items-center gap-1 text-[10px]" title="收藏" type="button">
+<svg aria-hidden="true" class="fav-mark" height="13" viewBox="0 0 24 24" width="13"><polygon fill="none" points="12,2.6 15.1,8.8 22.2,9.8 17.1,14.6 18.3,21.7 12,18.5 5.7,21.7 6.9,14.6 1.8,9.8 8.9,8.8" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></polygon></svg>
+<span>收藏</span>
+</button>
+</div>
+</article>
+<!-- 帖子 2 -->
+<article class="card p-3 mb-3 relative">
+<a aria-label="查看帖子详情" class="post-cover absolute inset-0 z-10" href="community_post.html" title="查看帖子详情"></a>
+<div class="flex items-center gap-2">
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-4.svg"/>
+<div class="flex-1">
+<div class="text-[11px] font-bold">阿哲的礼物清单</div>
+<div class="text-[9px] text-[#9a9a9a]">昨天 · 情侣礼物</div>
+</div>
+<span class="soft-card px-1.5 py-[1px] text-[9px]">关注</span>
+</div>
+<p class="text-[12px] leading-relaxed mt-2">纪念日礼物预算 500，香薰 + 手写卡片组合被认为比单买更用心。想问一下大家，香薰会不会太挑人？</p>
+<a aria-label="查看礼物详情" class="media-photo w-full h-[120px] mt-2 block relative z-20" href="gift-detail.html" title="查看礼物详情"></a>
+<div class="mt-2 flex items-center gap-4 text-[10px] text-[#4a4a4a]">
+<span class="flex items-center gap-1"><svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.7 3.5 9.8A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8c0 5.9-8.5 10.7-8.5 10.7z"/></svg>76</span>
+<span class="flex items-center gap-1"><svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg>21</span>
+<button aria-label="收藏" aria-pressed="false" class="fav-btn relative z-20 flex items-center gap-1 text-[10px]" title="收藏" type="button">
+<svg aria-hidden="true" class="fav-mark" height="13" viewBox="0 0 24 24" width="13"><polygon fill="none" points="12,2.6 15.1,8.8 22.2,9.8 17.1,14.6 18.3,21.7 12,18.5 5.7,21.7 6.9,14.6 1.8,9.8 8.9,8.8" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></polygon></svg>
+<span>收藏</span>
+</button>
+</div>
+</article>
+<!-- 帖子 3 -->
+<article class="card p-3 mb-3 relative">
+<a aria-label="查看帖子详情" class="post-cover absolute inset-0 z-10" href="community_post.html" title="查看帖子详情"></a>
+<div class="flex items-center gap-2">
+<img alt="用户头像" class="avatar-img w-8 h-8 flex-shrink-0" src="avatar-5.svg"/>
+<div class="flex-1">
+<div class="text-[11px] font-bold">礼盒控·Mia</div>
+<div class="text-[9px] text-[#9a9a9a]">3 天前 · 避坑</div>
+</div>
+<span class="soft-card px-1.5 py-[1px] text-[9px]">已关注</span>
+</div>
+<p class="text-[12px] leading-relaxed mt-2">提醒：给同事送礼物别选太私人的东西。保温杯、桌面摆件这类中性礼物更安全，价格控制在 200 左右。</p>
+<a aria-label="查看礼物详情" class="surface-card mt-2 p-2 text-[10px] text-[#8a8a8a] block relative z-20" href="gift-detail.html" title="查看礼物详情">图片占位 3 张 · 桌面摆件实拍</a>
+<div class="mt-2 flex items-center gap-4 text-[10px] text-[#4a4a4a]">
+<span class="flex items-center gap-1"><svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.7 3.5 9.8A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8c0 5.9-8.5 10.7-8.5 10.7z"/></svg>243</span>
+<span class="flex items-center gap-1"><svg aria-hidden="true" class="text-[13px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg>58</span>
+<button aria-label="收藏" aria-pressed="false" class="fav-btn relative z-20 flex items-center gap-1 text-[10px]" title="收藏" type="button">
+<svg aria-hidden="true" class="fav-mark" height="13" viewBox="0 0 24 24" width="13"><polygon fill="none" points="12,2.6 15.1,8.8 22.2,9.8 17.1,14.6 18.3,21.7 12,18.5 5.7,21.7 6.9,14.6 1.8,9.8 8.9,8.8" stroke="var(--primary)" stroke-linejoin="round" stroke-width="1.5"></polygon></svg>
+<span>收藏</span>
+</button>
+</div>
+</article>
+<div class="text-center text-[10px] text-[#9a9a9a] py-2">— 已加载全部内容 —</div>
+</main>
+<!-- 悬浮发布 -->
+<a aria-label="发布新帖子" class="absolute right-4 bottom-[74px] z-20 w-[52px] h-[52px] rounded-full border-[1.8px] border-[#1b1b1b] bg-white grid place-items-center" href="publish.html">
+<svg aria-hidden="true" class="text-[26px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+</a>
+<!-- 底部 Tab：礼品池 / 关系 / 社区 / 购物车 / 我的 -->
+<nav class="flex-shrink-0 relative border-t-[1.5px] border-[#1b1b1b] grid grid-cols-5 bg-white">
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="home.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3z"/><path d="M12 7v13"/><path d="M12 7C10 7 8 6.6 8 5a2 2 0 0 1 4 0"/><path d="M12 7c2 0 4-.4 4-2a2 2 0 0 0-4 0"/></svg>礼品池
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="relation.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-5.8 6.5-5.8 1 0 2 .2 2.9.6"/><path d="M17.5 20.5s-4-2.6-4-5.3a2.4 2.4 0 0 1 4-1.7 2.4 2.4 0 0 1 4 1.7c0 2.7-4 5.3-4 5.3z"/></svg>关系
+      </a>
+<a class="bg-[#1b1b1b] text-white flex flex-col items-center gap-[3px] py-[7px] text-[10px] font-bold" href="community.html" tab-active>
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>探索
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="cart.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h8.2a1 1 0 0 0 1-.8L20 8H7"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>购物车
+      </a>
+<a class="flex flex-col items-center gap-[3px] py-[7px] text-[10px] text-[#4a4a4a]" href="mine.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>我的
+      </a>
+</nav>
+</div>
+<script>
+  // 帖子内的「收藏」：书签外轮廓 ↔ 全黑实心，只做本页两态形式反馈。
+  // 不写入任何本地缓存，也不与其他页面、其他帖子的收藏状态互相关联。
+  document.querySelectorAll('.fav-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var on = btn.classList.toggle('is-on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('title', on ? '取消收藏' : '收藏');
+    });
+  });
+</script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

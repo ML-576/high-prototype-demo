@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>妈妈的档案 - 礼品之心 高保真原型</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .media-photo { background:var(--card); border:1.3px solid var(--ink-2); border-radius:4px 6px 4px 5px/5px 4px 6px 4px; position:relative; overflow:hidden; }
+  .media-photo::before, .media-photo::after { content:""; position:absolute; left:0; right:0; top:50%; height:1.2px; background:var(--ink-3); transform-origin:center; }
+  .media-photo::before { transform:rotate(26deg); }
+  .media-photo::after { transform:rotate(-26deg); }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回我的关系" class="w-8 h-8 soft-card grid place-items-center" href="relation.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="flex-1 text-center text-[14px] font-bold">妈妈的档案</h1>
+<!-- 只保留一个编辑按钮，并与返回按钮等宽（32px），让「妈妈的档案」在整屏真正居中；SVG 内联尺寸脱离 prototype.css 也不走样 -->
+<button aria-label="修改信息" class="rd-edit w-8 h-8 grid place-items-center no-hover flex-shrink-0" id="rdEditBtn" title="修改信息" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex-shrink:0"><path d="M4 20l4.5-1 10-10-3.5-3.5-10 10z"/><path d="M14.5 6.5l3.5 3.5"/></svg></button>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-4">
+<!-- 人物概览 -->
+<div class="flex items-center gap-3">
+<img alt="用户头像" class="avatar-img w-14 h-14 flex-shrink-0" src="avatar-4.svg"/>
+<div class="flex-1">
+<div class="flex items-center gap-1.5">
+<h2 class=" text-[20px] font-bold" data-person-name="妈妈">妈妈</h2>
+<span class="rd-badge no-hover soft-card px-1.5 py-[1px] text-[9px]" data-person-cat="亲人">亲人</span>
+</div>
+<div class="text-[10px] text-[#8a8a8a] mt-1" data-person-date="11-13" data-person-occasion="生日">生日 11月13日 · 还有 15 天</div>
+</div>
+</div>
+<!-- 偏好与历史 -->
+<section class="mt-4">
+<h3 class="text-[12px] font-bold">偏好与历史</h3>
+<div class="mt-2 grid grid-cols-1 gap-2">
+<div class="rd-info-card no-hover card p-3 relative">
+<div class="text-[10px] text-[#8a8a8a]">偏好</div>
+<div class="text-[12px] mt-1 leading-relaxed">偏好：喜欢养生、实用</div>
+<div class="mt-2 flex flex-wrap gap-1.5" data-person-idea="喜欢养生">
+<span class="soft-card rd-tag no-hover px-2 py-[2px] text-[10px]">养生</span>
+<span class="soft-card rd-tag no-hover px-2 py-[2px] text-[10px]">实用</span>
+<span class="soft-card rd-tag no-hover px-2 py-[2px] text-[10px]">不喜欢花哨</span>
+</div>
+</div>
+<div class="rd-info-card no-hover card p-3 relative">
+<div class="text-[10px] text-[#8a8a8a]">送礼历史</div>
+<div class="text-[12px] mt-1 leading-relaxed">已送过：围巾、保健品</div>
+<div class="text-[10px] text-[#9a9a9a] mt-1.5">最近记录：2026-09 · 格子围巾 · 反馈良好</div>
+</div>
+</div>
+</section>
+<!-- 备选礼物 -->
+<section class="mt-4">
+<div class="mb-2">
+<h3 class="text-[12px] font-bold">TA 的备选礼物</h3>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<a class="card p-2 block" href="gift-detail.html">
+<div class="media-photo h-[70px] w-full"></div>
+<div class="text-[11px] font-bold mt-1.5 leading-tight">颈椎按摩仪</div>
+<div class="mt-1 flex items-end justify-between gap-1">
+<span class="text-[10px] text-[#4a4a4a]">¥ 399 · 健康</span>
+<span class="card rd-ai-tag no-hover px-1.5 py-[1px] text-[9px] whitespace-nowrap">AI推荐</span>
+</div>
+</a>
+<a class="card p-2 block" href="gift-detail.html">
+<div class="media-photo h-[70px] w-full"></div>
+<div class="text-[11px] font-bold mt-1.5 leading-tight">陶瓷茶具套装</div>
+<div class="mt-1 flex items-end justify-between gap-1">
+<span class="text-[10px] text-[#4a4a4a]">¥ 486 · 实用</span>
+<span class="card rd-ai-tag no-hover px-1.5 py-[1px] text-[9px] whitespace-nowrap">AI推荐</span>
+</div>
+</a>
+<a class="card p-2 block" href="gift-detail.html">
+<div class="media-photo h-[70px] w-full"></div>
+<div class="text-[11px] font-bold mt-1.5 leading-tight">恒温足浴盆</div>
+<div class="text-[10px] text-[#4a4a4a] mt-1">¥ 329 · 养生</div>
+</a>
+<a class="card p-2 block" href="gift-detail.html">
+<div class="media-photo h-[70px] w-full"></div>
+<div class="text-[11px] font-bold mt-1.5 leading-tight">天然乳胶枕</div>
+<div class="text-[10px] text-[#4a4a4a] mt-1">¥ 258 · 健康</div>
+</a>
+</div>
+</section>
+</main>
+</div>
+<script>
+    // 右上角编辑：同步为 relation.html「··· → 修改信息」的同一套编辑流程，
+    // 以当前档案信息带入 relation-add.html 的编辑模式（edit=1），保存后由 relation-add 写回 sessionStorage。
+    (function () {
+      var btn = document.getElementById('rdEditBtn');
+      if (!btn) return;
+      var root = document.querySelector('main');
+      function val(sel, attr) {
+        var el = root && root.querySelector(sel);
+        return el ? (el.getAttribute(attr) || '') : '';
+      }
+      var idea = val('[data-person-idea]', 'data-person-idea');
+      // 若 relation.html 曾保存过该关系人的修改，优先用最新数据带入编辑页
+      try {
+        var raw = sessionStorage.getItem('relationEdits');
+        if (raw) {
+          var edits = JSON.parse(raw);
+          var e = edits['妈妈'];
+          if (e) {
+            if (e.name) root.querySelector('[data-person-name]').setAttribute('data-person-name', e.name);
+            if (e.cats && e.cats.length) root.querySelector('[data-person-cat]').setAttribute('data-person-cat', e.cats[0]);
+            if (e.occasion) root.querySelector('[data-person-occasion]').setAttribute('data-person-occasion', e.occasion);
+            if (e.date) root.querySelector('[data-person-date]').setAttribute('data-person-date', e.date);
+            if (e.idea) idea = e.idea;
+          }
+        }
+      } catch (err) {}
+      btn.addEventListener('click', function () {
+        var name = val('[data-person-name]', 'data-person-name') || '妈妈';
+        var cat = val('[data-person-cat]', 'data-person-cat') || '亲人';
+        var occasion = val('[data-person-occasion]', 'data-person-occasion') || '生日';
+        var date = val('[data-person-date]', 'data-person-date') || '11-13';
+        var q = 'edit=1&name=' + encodeURIComponent(name) +
+          '&cat=' + encodeURIComponent(cat) +
+          '&cats=' + encodeURIComponent(cat) +
+          '&occasion=' + encodeURIComponent(occasion) +
+          '&date=' + encodeURIComponent(date) +
+          '&idea=' + encodeURIComponent(idea);
+        location.href = 'relation-add.html?' + q;
+      });
+    })();
+  </script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>
